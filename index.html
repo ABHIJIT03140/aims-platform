@@ -416,5 +416,41 @@ initLangBar();
     
     applyLanguage();
   </script>
+
+<script>
+window.setLang = function(lang) {
+  localStorage.setItem("aims_lang", lang);
+  const dict = window.AIMS_DICT && window.AIMS_DICT[lang];
+  if (dict) {
+    document.querySelectorAll("[data-i18n]").forEach(function(el) {
+      var k = el.getAttribute("data-i18n");
+      if (dict[k]) el.textContent = dict[k];
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function(el) {
+      var k = el.getAttribute("data-i18n-placeholder");
+      if (dict[k]) el.placeholder = dict[k];
+    });
+  }
+  document.querySelectorAll(".lang-pill").forEach(function(btn) {
+    var active = btn.getAttribute("data-lang") === lang;
+    btn.style.background = active ? "#38bdf8" : "#0f172a";
+    btn.style.color = active ? "#060913" : "#cbd5e1";
+    btn.style.borderColor = active ? "#38bdf8" : "#334155";
+  });
+  document.querySelectorAll("a[href]").forEach(function(a) {
+    var h = a.getAttribute("href");
+    if (h && h.indexOf(".html") !== -1) {
+      var base = h.split("?")[0];
+      a.setAttribute("href", base + "?lang=" + lang);
+    }
+  });
+};
+window.addEventListener("DOMContentLoaded", function() {
+  var p = new URLSearchParams(window.location.search).get("lang");
+  var saved = p || localStorage.getItem("aims_lang") || "en";
+  window.setLang(saved);
+});
+</script>
+
 </body>
 </html>
