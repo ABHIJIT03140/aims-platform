@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ডিজিটাল ক্লাসরুম | AIMS</title>
+  <style>
+    body { margin:0; font-family:system-ui,sans-serif; background:#030712; color:#fff; padding:24px; }
+    .container { max-width:1000px; margin:auto; }
+    .back { display:inline-block; background:#1e293b; color:#38bdf8; padding:8px 16px; border-radius:8px; text-decoration:none; font-weight:700; margin-bottom:20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
+    .card { background:#0b1120; border:1px solid #1e293b; border-radius:16px; padding:20px; }
+    button { display:block; width:100%; text-align:left; background:#0f172a; border:1px solid #334155; color:#fff; padding:10px; border-radius:8px; margin-top:8px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="courses.html" class="back">← ব্যাচ পেজে ফিরে যান</a>
+    <h1 style="color:#34d399;">অধ্যায় ১: ক্যালকুলাস ও অন্তরকলন (Calculus)</h1>
+    <div class="grid">
+      <div class="card">
+        <h3>🎥 ভিডিও লেকচার</h3>
+        <iframe width="100%" height="230" src="https://www.youtube.com/embed/WUvTyaaNkzM" style="border:0;border-radius:10px;" allowfullscreen></iframe>
+      </div>
+      <div class="card">
+        <h3>📝 ইনস্ট্যান্ট কুইজ (+4 / -1)</h3>
+        <p>প্রশ্ন: d/dx (sin x²) এর মান কত?</p>
+        <button onclick="alert('✅ একদম সঠিক উত্তর! (+4 Marks)')">A. 2x cos(x²)</button>
+        <button onclick="alert('❌ ভুল উত্তর (-1 Mark)')">B. cos(x²)</button>
+        <button onclick="alert('❌ ভুল উত্তর (-1 Mark)')">C. 2x sin(x²)</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

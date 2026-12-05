@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ফিউচার AI ও গ্রাফ ল্যাব | AIMS</title>
+  <style>
+    body { margin:0; font-family:system-ui,sans-serif; background:#030712; color:#fff; padding:24px; }
+    .container { max-width:1000px; margin:auto; }
+    .back { display:inline-block; background:#1e293b; color:#38bdf8; padding:8px 16px; border-radius:8px; text-decoration:none; font-weight:700; margin-bottom:20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
+    .card { background:#0b1120; border:1px solid #334155; border-radius:16px; padding:20px; }
+    input, textarea { width:100%; box-sizing:border-box; background:#050814; border:1px solid #334155; color:#fff; padding:10px; border-radius:8px; margin-bottom:10px; }
+    .btn { background:#38bdf8; color:#030712; border:none; padding:10px 16px; border-radius:8px; font-weight:800; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back">← হোম পেজে ফিরে যান</a>
+    <h1 style="color:#c084fc;">🚀 AIMS ফিউচার AI ও ম্যাথ ল্যাব</h1>
+    <div class="grid">
+      <div class="card">
+        <h3>💻 লাইভ কোড রানার</h3>
+        <textarea id="code" rows="4">let a=5, b=12; "Hypotenuse = " + Math.hypot(a,b);</textarea>
+        <button class="btn" onclick="document.getElementById('out').innerText=eval(document.getElementById('code').value)">⚡ রান করুন</button>
+        <p id="out" style="color:#34d399;font-family:monospace;"></p>
+      </div>
+      <div class="card">
+        <h3>🏆 ইনস্ট্যান্ট সার্টিফিকেট</h3>
+        <input id="sname" placeholder="শিক্ষার্থীর নাম লিখুন">
+        <button class="btn" onclick="document.getElementById('cert').innerHTML='<b>CERTIFICATE OF EXCELLENCE</b><br>'+document.getElementById('sname').value+'<br>ID: AIMS-2026'">✨ তৈরি করুন</button>
+        <div id="cert" style="margin-top:12px;color:#fbbf24;"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
