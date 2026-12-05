@@ -110,6 +110,31 @@
     </div>
   </section>
 
+    <!-- Digital Classroom & Online Exam Portal -->
+  <section id="classroom">
+    <div class="sec-header">
+      <div>
+        <h3>ডিজিটাল ভিডিও ক্লাসরুম, PDF নোটস ও অনলাইন এক্সাম</h3>
+        <p>যেকোনো সময় ভিডিও লেকচার দেখুন, ডিজিটাল নোটস পড়ুন এবং পরীক্ষা দিয়ে ১ সেকেন্ডে রেজাল্ট পান</p>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="panel-box">
+        <h4 style="color:var(--primary); margin-bottom:10px;">🎥 HD ভিডিও লেকচার ও ডিজিটাল নোটস</h4>
+        <div style="aspect-ratio:16/9; background:#050814; border-radius:12px; border:1px solid #334155; display:flex; align-items:center; justify-content:center; margin-bottom:12px; flex-direction:column; padding:15px; text-align:center;">
+          <span style="font-size:32px;">▶️</span>
+          <p style="font-size:13px; color:#94a3b8; margin-top:6px;">AIMS Smart Video Player Ready (YouTube / Google Drive / Direct MP4 Link Supported)</p>
+        </div>
+        <button class="btn btn-glass" onclick="alert('PDF এবং ডিজিটাল হ্যান্ডরাইটিং নোটস ডাউনলোড শুরু হচ্ছে...')">📄 ডিজিটাল PDF নোটস ডাউনলোড</button>
+      </div>
+      <div class="panel-box">
+        <h4 style="color:var(--accent); margin-bottom:10px;">📝 লাইভ অনলাইন মক টেস্ট ও অটো রেজাল্ট</h4>
+        <div id="examContainer"></div>
+        <div id="examResult" class="output-card"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- Student & Teacher Portals + Auto Generators -->
   <section id="portals">
     <div class="grid">
@@ -143,7 +168,14 @@
   </section>
 
   <!-- A-Z LIVE CUSTOMIZER (OWNER MASTER CONTROL PANEL) -->
-  <section id="customizer">
+    <section id="customizer">
+    <div id="adminLockScreen" class="panel-box" style="text-align:center; max-width:450px; margin:0 auto;">
+      <h3 style="color:#fbbf24; margin-bottom:10px;">🔒 ওনার অ্যাডমিন লক (Owner Only)</h3>
+      <p style="font-size:13px; color:#94a3b8; margin-bottom:14px;">A-Z কাস্টমাইজার ও মাস্টার কন্ট্রোল আনলক করতে পাসওয়ার্ড দিন</p>
+      <input type="password" id="adminPassInput" placeholder="পাসওয়ার্ড লিখুন (ডিফল্ট: aims2026)" style="margin-bottom:12px;" />
+      <button class="btn btn-primary" onclick="unlockAdmin()">আনলক করুন</button>
+    </div>
+    <div id="adminPanelContent" style="display:none;">
     <div class="sec-header">
       <div>
         <h3 style="color:#fbbf24;">⚙️ ওনার মাস্টার কন্ট্রোল ও A-Z লাইভ কাস্টমাইজার</h3>
@@ -178,6 +210,10 @@
       <button class="btn btn-primary" onclick="saveCustomSettings()">পরিবর্তন সেভ ও অ্যাপ্লাই করুন</button>
       <button class="btn btn-glass" onclick="resetCustomSettings()">ডিফল্ট ডিজাইনে ফিরুন</button>
 
+            <div id="cloudLiveStats"></div>
+      <div style="margin-top:12px;">
+        <button class="btn btn-primary" onclick="saveGlobalSettingsCloud({ brandName: document.querySelector('h1')?.innerText || 'ABHIJEET INSTITUTE OF MATHEMATICS AND SCIENCE', updatedAt: new Date().toISOString() })">☁️ বর্তমান সেটিংস গ্লোবাল ক্লাউডে সেভ করুন</button>
+      </div>
       <hr style="border-color:rgba(255,255,255,0.1); margin:24px 0;">
 
       <h4 style="margin-bottom:12px; color:#fff;">২. নতুন কোর্স বা স্কিল যোগ করুন (Free বা Paid)</h4>
@@ -198,6 +234,13 @@
     </div>
   </section>
 
+        <hr style="border-color:rgba(255,255,255,0.1); margin:24px 0;">
+      <h4 style="margin-bottom:12px; color:#fff;">৩. ওনার অ্যাডমিন পাসওয়ার্ড পরিবর্তন করুন</h4>
+      <div class="form-grid">
+        <input type="password" id="newAdminPass" placeholder="নতুন গোপন পাসওয়ার্ড লিখুন" />
+        <button class="btn btn-primary" onclick="changeOwnerPassword()">পাসওয়ার্ড আপডেট করুন</button>
+      </div>
+    </div></section>
   <!-- Floating AI Study Assistant -->
   <div class="ai-widget">
     <div class="ai-box" id="aiBox">
@@ -217,6 +260,21 @@
     <p id="uiFooter">© 2026 ABHIJEET INSTITUTE OF MATHEMATICS AND SCIENCE — All Rights Reserved & 100% Owner Controlled.</p>
   </footer>
 
+    <script>
+    if ("serviceWorker" in navigator) { navigator.serviceWorker.register("./sw.js"); }
+    function unlockAdmin() {
+      const savedPass = localStorage.getItem("aims_admin_pass") || "aims2026";
+      const entered = document.getElementById("adminPassInput").value;
+      if (entered === savedPass) {
+        document.getElementById("adminLockScreen").style.display = "none";
+        document.getElementById("adminPanelContent").style.display = "block";
+      } else {
+        alert("ভুল পাসওয়ার্ড! সঠিক ওনার পাসওয়ার্ড দিন।");
+      }
+    }
+  </script>
   <script src="js/app.js"></script>
+  <script src="js/classroom.js"></script>
+  <script type="module" src="js/firebase-cloud.js"></script>
 </body>
 </html>
