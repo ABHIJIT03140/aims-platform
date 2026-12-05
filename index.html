@@ -33,6 +33,7 @@
       </select>
     </nav>
   </header>
+  <div id="aimsNoticeTicker" style="background:rgba(15,23,42,0.95); border-bottom:1px solid rgba(251,191,36,0.3); padding:8px 16px;"></div>
 
   <!-- Hero -->
   <section class="hero">
@@ -110,7 +111,73 @@
     </div>
   </section>
 
-    <!-- Digital Classroom & Online Exam Portal -->
+      <!-- Founder Vision & Institute Highlights -->
+  <section id="about-aims">
+    <div class="panel-box" style="background:linear-gradient(135deg, rgba(15,23,42,0.95), rgba(30,41,59,0.9)); border:1px solid rgba(56,189,248,0.35);">
+      <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:space-between;">
+        <div style="flex:1; min-width:280px;">
+          <span style="color:#fbbf24; font-size:12px; font-weight:700; letter-spacing:1px;">🏛️ ABOUT THE INSTITUTION & FOUNDER</span>
+          <h3 style="color:#fff; font-size:24px; margin:6px 0 10px;">ABHIJEET INSTITUTE OF MATHEMATICS AND SCIENCE</h3>
+          <p style="color:#cbd5e1; font-size:14px; line-height:1.7;">স্কুল স্তরের ভিত্তি থেকে শুরু করে উচ্চতর গবেষণা (Ph.D) এবং আধুনিক Artificial Intelligence ও স্কিল ডেভেলপমেন্ট—সবকিছুকে এক ছাতার নিচে নিয়ে আসাই আমাদের লক্ষ্য। প্রতিটি ছাত্রছাত্রী যাতে ঘরে বসেই বিশ্বমানের শিক্ষা, লাইভ মেন্টরশিপ এবং প্র্যাকটিক্যাল রিসার্চের সুযোগ পায়, তার জন্যই এই প্ল্যাটফর্ম।</p>
+          <div style="display:flex; gap:16px; flex-wrap:wrap; margin-top:14px;">
+            <div style="background:#050814; padding:10px 16px; border-radius:10px; border:1px solid #334155;"><b style="color:#38bdf8; font-size:18px;">50+</b><br><span style="font-size:12px; color:#94a3b8;">অ্যাকাডেমিক ও স্কিল কোর্স</span></div>
+            <div style="background:#050814; padding:10px 16px; border-radius:10px; border:1px solid #334155;"><b style="color:#34d399; font-size:18px;">24/7</b><br><span style="font-size:12px; color:#94a3b8;">AI টিউটর ও ডাউট সাপোর্ট</span></div>
+            <div style="background:#050814; padding:10px 16px; border-radius:10px; border:1px solid #334155;"><b style="color:#fbbf24; font-size:18px;">100%</b><br><span style="font-size:12px; color:#94a3b8;">ডিজিটাল সার্টিফিকেট ভেরিফাইড</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Student LMS Dashboard & Live Class Schedule -->
+  <section id="lms-hub">
+    <div class="sec-header">
+      <div>
+        <h3>স্টুডেন্ট লার্নিং ড্যাশবোর্ড (LMS) ও প্রতিদিনের লাইভ ক্লাস রুটিন</h3>
+        <p>আপনার ড্যাশবোর্ডে লগইন করে প্রোগ্রেস দেখুন এবং লাইভ ক্লাসে সরাসরি জয়েন করুন</p>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="panel-box">
+        <h4 style="color:#38bdf8; margin-bottom:10px;">🎓 স্টুডেন্ট পোর্টাল লগইন</h4>
+        <input type="text" id="portalStudentName" placeholder="আপনার পুরো নাম লিখুন" style="margin-bottom:10px;" />
+        <select id="portalStudentCourse" style="margin-bottom:10px;">
+          <option>Class 1-12 All Subjects (Board Mastery)</option>
+          <option>JEE Main & Advanced + NEET Foundation</option>
+          <option>B.Sc / M.Sc / Ph.D Mathematics & Science</option>
+          <option>Artificial Intelligence, Python & Computer Mastery</option>
+        </select>
+        <button class="btn btn-primary" onclick="studentLoginPortal()">ড্যাশবোর্ড ওপেন করুন</button>
+        <div id="studentDashboardView"></div>
+      </div>
+      <div class="panel-box">
+        <h4 style="color:#fbbf24; margin-bottom:10px;">📅 আজকের লাইভ ক্লাস ও ওয়েবিনার শিডিউল</h4>
+        <div id="liveScheduleGrid" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Digital E-Library & Doubt Solving Forum -->
+  <section id="library-community">
+    <div class="sec-header">
+      <div>
+        <h3>ডিজিটাল ই-লাইব্রেরি, রিসার্চ ভল্ট ও ডাউট সলভিং কমিউনিটি</h3>
+        <p>বিনামূল্যে প্রিমিয়াম হ্যান্ডনোটস ও ফর্মুলা বই পড়ুন এবং শিক্ষকদের কাছে সরাসরি প্রশ্ন করুন</p>
+      </div>
+    </div>
+    <div id="eLibraryGrid" class="grid" style="margin-bottom:24px;"></div>
+    <div class="panel-box">
+      <h4 style="color:#34d399; margin-bottom:10px;">💬 লাইভ ডাউট সলভিং ফোরাম (Ask Teachers & AI)</h4>
+      <div class="form-grid" style="margin-bottom:14px;">
+        <input type="text" id="doubtStudentName" placeholder="আপনার নাম ও ক্লাস (যেমন: অর্ণব, Class 12)" />
+        <input type="text" id="doubtQuestionInput" placeholder="গণিত, বিজ্ঞান বা কোডিং সংক্রান্ত আপনার প্রশ্নটি লিখুন..." />
+        <button class="btn btn-primary" onclick="postDoubt()">প্রশ্ন পোস্ট করুন</button>
+      </div>
+      <div id="doubtList"></div>
+    </div>
+  </section>
+
+  <!-- Digital Classroom & Online Exam Portal -->
   <section id="classroom">
     <div class="sec-header">
       <div>
@@ -235,6 +302,19 @@
   </section>
 
         <hr style="border-color:rgba(255,255,255,0.1); margin:24px 0;">
+            <hr style="border-color:rgba(255,255,255,0.1); margin:24px 0;">
+      <h4 style="margin-bottom:12px; color:#fbbf24;">৪. ওনার CMS কন্ট্রোল (লাইভ নোটিশ ও ই-লাইব্রেরি আপডেট)</h4>
+      <div class="form-grid" style="margin-bottom:14px;">
+        <input type="text" id="ownerNoticeInput" placeholder="নতুন ব্রেকিং নোটিশ লিখুন (সবাই ওপরে দেখতে পাবে)" />
+        <button class="btn btn-primary" onclick="publishCustomNotice()">📢 নোটিশ পাবলিশ করুন</button>
+      </div>
+      <div class="form-grid">
+        <input type="text" id="newBookTitle" placeholder="নতুন PDF বই বা নোটের নাম" />
+        <input type="text" id="newBookCat" placeholder="বিষয় (যেমন: Mathematics / Physics / AI)" />
+        <input type="text" id="newBookLevel" placeholder="লেভেল (যেমন: Class 12 / B.Sc / Ph.D)" />
+        <button class="btn btn-glass" onclick="addNewLibraryBook()">📚 ই-লাইব্রেরিতে বই যোগ করুন</button>
+      </div>
+      <hr style="border-color:rgba(255,255,255,0.1); margin:24px 0;">
       <h4 style="margin-bottom:12px; color:#fff;">৩. ওনার অ্যাডমিন পাসওয়ার্ড পরিবর্তন করুন</h4>
       <div class="form-grid">
         <input type="password" id="newAdminPass" placeholder="নতুন গোপন পাসওয়ার্ড লিখুন" />
@@ -276,5 +356,18 @@
   <script src="js/app.js"></script>
   <script src="js/classroom.js"></script>
   <script type="module" src="js/firebase-cloud.js"></script>
+  <footer style="background:#030712; border-top:1px solid #1e293b; padding:36px 20px; margin-top:40px; text-align:center; color:#94a3b8;">
+    <h3 style="color:#fff; margin-bottom:6px;">ABHIJEET INSTITUTE OF MATHEMATICS AND SCIENCE (AIMS)</h3>
+    <p style="font-size:13px; max-width:650px; margin:0 auto 14px;">Next-Gen Global Education, Research & Skill Development Hub • Class 1-12, JEE/NEET, B.Sc, M.Sc, Ph.D, AI & Computer Mastery</p>
+    <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap; font-size:13px; margin-bottom:16px;">
+      <a href="#about-aims" style="color:#38bdf8; text-decoration:none;">প্রতিষ্ঠান পরিচিতি</a>
+      <a href="#lms-hub" style="color:#38bdf8; text-decoration:none;">স্টুডেন্ট পোর্টাল</a>
+      <a href="#library-community" style="color:#38bdf8; text-decoration:none;">ই-লাইব্রেরি</a>
+      <a href="#classroom" style="color:#38bdf8; text-decoration:none;">অনলাইন এক্সাম</a>
+      <a href="#customizer" style="color:#fbbf24; text-decoration:none;">ওনার লগইন</a>
+    </div>
+    <p style="font-size:12px; color:#64748b;">© 2026 ABHIJEET INSTITUTE OF MATHEMATICS AND SCIENCE. All Rights Reserved.</p>
+  </footer>
+  <script src="js/pro-features.js"></script>
 </body>
 </html>
