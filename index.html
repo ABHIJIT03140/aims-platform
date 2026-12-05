@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABHIJEET INSTITUTE OF MATHEMATICS AND SCIENCE</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="brand">
+      <div class="brand-badge" id="uiShortName">AIMS</div>
+      <div class="brand-title">
+        <h1 id="uiInstName">ABHIJEET INSTITUTE OF MATHEMATICS AND SCIENCE</h1>
+        <span id="uiTagline">Next-Gen Global Education, Research & Skill Hub</span>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#courses" data-i18n="nav_courses">কোর্স ও স্কিল</a>
+      <a href="#whiteboard" data-i18n="nav_board">ডিজিটাল বোর্ড</a>
+      <a href="#sciencelab" data-i18n="nav_lab">ইকুয়েশন ও সায়েন্স ল্যাব</a>
+      <a href="#portals" data-i18n="nav_portals">স্টুডেন্ট ও টিচার প্যানেল</a>
+      <a href="#customizer" style="color:#fbbf24;">⚙️ কাস্টমাইজ (A-Z Control)</a>
+      <select id="langSwitcher" class="lang-select">
+        <option value="bn">বাংলা</option>
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+      </select>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="pill" id="uiHeroPill">Class 1–12 • B.Sc • M.Sc • Ph.D • B.Tech • JEE • NEET • AI • কুটির শিল্প</div>
+    <h2 id="uiHeroTitle" data-i18n="hero_title">ভবিষ্যতের বিশ্বমানের শিক্ষা ও দক্ষতা এখন আপনার হাতের মুঠোয়</h2>
+    <p id="uiHeroSub" data-i18n="hero_sub">
+      গণিত, বিজ্ঞান, মেডিকেল, রিসার্চ থেকে শুরু করে AI, কম্পিউটার, স্পোকেন ইংলিশ ও কুটির শিল্প—সব দেশের ছাত্রছাত্রীদের জন্য ফ্রি ও পেইড কোর্স, লাইভ ডিজিটাল বোর্ড এবং অটো-জেনারেটেড সার্টিফিকেট সিস্টেম।
+    </p>
+    <div class="hero-btns">
+      <a href="#courses" class="btn btn-primary">কোর্স ও স্কিল দেখুন</a>
+      <a href="#whiteboard" class="btn btn-glass">ডিজিটাল হোয়াইটবোর্ড চালু করুন</a>
+      <a href="#customizer" class="btn btn-glass">নিজের মতো ডিজাইন বদলান</a>
+    </div>
+  </section>
+
+  <!-- Courses & Skills -->
+  <section id="courses">
+    <div class="sec-header">
+      <div>
+        <h3>সকল একাডেমিক ও স্কিল ডেভেলপমেন্ট কোর্স</h3>
+        <p>নিচের কন্ট্রোল প্যানেল থেকে আপনি যখন খুশি নতুন কোর্স যোগ বা পরিবর্তন করতে পারবেন</p>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="filterCourses('all', this)">সব কোর্স</button>
+        <button class="tab-btn" onclick="filterCourses('school', this)">Class 1–12 & JEE/NEET</button>
+        <button class="tab-btn" onclick="filterCourses('higher', this)">B.Sc / M.Sc / Ph.D / B.Tech</button>
+        <button class="tab-btn" onclick="filterCourses('skill', this)">AI, Computer & কুটির শিল্প</button>
+        <button class="tab-btn" onclick="filterCourses('free', this)">Free Courses</button>
+      </div>
+    </div>
+    <div class="grid" id="courseGrid"></div>
+  </section>
+
+  <!-- Universal Digital Whiteboard -->
+  <section id="whiteboard">
+    <div class="sec-header">
+      <div>
+        <h3>ইউনিভার্সাল স্মার্ট ডিজিটাল হোয়াইটবোর্ড (Pen Tab • Laptop • Mobile)</h3>
+        <p>প্রেসার সেন্সিটিভিটি, গ্রাফ পেপার, ব্ল্যাকবোর্ড এবং এক ক্লিকে ক্লাস নোট সেভ করার সুবিধা</p>
+      </div>
+    </div>
+    <div class="wb-container">
+      <div class="wb-toolbar">
+        <label>রঙ: <input type="color" id="penColor" value="#00f2fe"></label>
+        <label>সাইজ: <input type="range" id="penSize" min="1" max="20" value="3"></label>
+        <select id="boardBg" onchange="changeBoardBg()">
+          <option value="#090d16">ডার্ক ডিজিটাল বোর্ড</option>
+          <option value="#ffffff">হোয়াইটবোর্ড (White)</option>
+          <option value="#062c1e">ক্লাসিক গ্রিনবোর্ড</option>
+          <option value="grid">ম্যাথ গ্রাফ পেপার (Graph Grid)</option>
+        </select>
+        <button onclick="setEraser()">ইরেজার (Eraser)</button>
+        <button onclick="setPen()">কলম (Pen)</button>
+        <button onclick="clearBoard()">বোর্ড পরিষ্কার করুন</button>
+        <button class="btn-primary" onclick="downloadBoard()">নোটস সেভ করুন (PNG)</button>
+      </div>
+      <canvas id="smartBoard"></canvas>
+    </div>
+  </section>
+
+  <!-- Live Equation & Science Lab -->
+  <section id="sciencelab">
+    <div class="sec-header">
+      <div>
+        <h3>লাইভ ম্যাথ ও সায়েন্স ইকুয়েশন ইঞ্জিন (KaTeX Lab)</h3>
+        <p>যেকোনো জটিল গাণিতিক বা রাসায়নিক সমীকরণ লিখুন এবং সাথে সাথে ডিজিটাল ফরম্যাটে দেখুন</p>
+      </div>
+    </div>
+    <div class="panel-box">
+      <div class="form-grid">
+        <input type="text" id="eqInput" value="\int_{0}^{\infty} e^{-x^2} dx = \frac{\sqrt{\pi}}{2} \quad | \quad E = mc^2" placeholder="LaTeX ইকুয়েশন লিখুন..." />
+        <button class="btn btn-primary" onclick="renderEquation()">সমীকরণ রেন্ডার করুন</button>
+      </div>
+      <div id="eqOutput" style="font-size:24px; padding:18px; background:#050814; border-radius:10px; text-align:center; color:#00f2fe;"></div>
+    </div>
+  </section>
+
+  <!-- Student & Teacher Portals + Auto Generators -->
+  <section id="portals">
+    <div class="grid">
+      <!-- Student Admission & Auto Receipt/Admit/Result -->
+      <div class="panel-box">
+        <h3 style="color:var(--primary); margin-bottom:12px;">স্টুডেন্ট অ্যাডমিশন ও অটো ডকুমেন্ট</h3>
+        <div class="form-grid">
+          <input type="text" id="stName" placeholder="ছাত্র/ছাত্রীর নাম" />
+          <input type="text" id="stCourse" placeholder="কোর্স / ক্লাস (যেমন: Class 12 / AI / কুটির শিল্প)" />
+          <select id="stPayMode">
+            <option value="FREE">Free Course</option>
+            <option value="PAID - UPI/QR Verified">Online Payment (UPI / Card)</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" onclick="generateStudentDocs()">ভর্তি সম্পন্ন ও রিসিট/অ্যাডমিট তৈরি করুন</button>
+        <div id="stOutput" class="output-card"></div>
+      </div>
+
+      <!-- Teacher Vacancy & Recruitment -->
+      <div class="panel-box">
+        <h3 style="color:var(--accent); margin-bottom:12px;">টিচার ভ্যাকেন্সি ও নিয়োগ পোর্টাল</h3>
+        <div class="form-grid">
+          <input type="text" id="tcName" placeholder="শিক্ষকের নাম" />
+          <input type="text" id="tcQual" placeholder="যোগ্যতা (B.Sc, M.Sc, Ph.D, B.Tech, Skill Expert)" />
+          <input type="text" id="tcSub" placeholder="বিষয় / দক্ষতা" />
+        </div>
+        <button class="btn btn-primary" onclick="applyTeacher()">শিক্ষক পদে আবেদন জমা দিন</button>
+        <div id="tcOutput" class="output-card"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A-Z LIVE CUSTOMIZER (OWNER MASTER CONTROL PANEL) -->
+  <section id="customizer">
+    <div class="sec-header">
+      <div>
+        <h3 style="color:#fbbf24;">⚙️ ওনার মাস্টার কন্ট্রোল ও A-Z লাইভ কাস্টমাইজার</h3>
+        <p>এখান থেকে আপনি ওয়েবসাইটের নাম, রঙ, ব্যানার, পেমেন্ট UPI এবং নতুন কোর্স নিজের ইচ্ছেমতো পরিবর্তন ও সেভ করতে পারবেন</p>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <h4 style="margin-bottom:12px; color:#fff;">১. ব্র্যান্ডিং, থিম কালার ও পেমেন্ট সেটিংস পরিবর্তন</h4>
+      <div class="form-grid">
+        <div>
+          <label style="font-size:12px;">প্রতিষ্ঠানের নাম:</label>
+          <input type="text" id="cfgName" value="ABHIJEET INSTITUTE OF MATHEMATICS AND SCIENCE" />
+        </div>
+        <div>
+          <label style="font-size:12px;">ট্যাগলাইন / সাবটাইটেল:</label>
+          <input type="text" id="cfgTagline" value="Next-Gen Global Education, Research & Skill Hub" />
+        </div>
+        <div>
+          <label style="font-size:12px;">প্রাইমারি থিম কালার:</label>
+          <input type="color" id="cfgPrimary" value="#00f2fe" style="height:40px;" />
+        </div>
+        <div>
+          <label style="font-size:12px;">ব্যাকগ্রাউন্ড কালার:</label>
+          <input type="color" id="cfgBg" value="#050814" style="height:40px;" />
+        </div>
+        <div>
+          <label style="font-size:12px;">আপনার পেমেন্ট UPI ID:</label>
+          <input type="text" id="cfgUpi" value="abhijeet.aims@upi" />
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="saveCustomSettings()">পরিবর্তন সেভ ও অ্যাপ্লাই করুন</button>
+      <button class="btn btn-glass" onclick="resetCustomSettings()">ডিফল্ট ডিজাইনে ফিরুন</button>
+
+      <hr style="border-color:rgba(255,255,255,0.1); margin:24px 0;">
+
+      <h4 style="margin-bottom:12px; color:#fff;">২. নতুন কোর্স বা স্কিল যোগ করুন (Free বা Paid)</h4>
+      <div class="form-grid">
+        <input type="text" id="newCourseTitle" placeholder="কোর্সের নাম (যেমন: Quantum Physics বা হস্তশিল্প)" />
+        <select id="newCourseCat">
+          <option value="school">Class 1–12 & JEE/NEET</option>
+          <option value="higher">B.Sc / M.Sc / Ph.D / B.Tech</option>
+          <option value="skill">AI, Computer & কুটির শিল্প</option>
+        </select>
+        <select id="newCourseType">
+          <option value="free">Free Course</option>
+          <option value="paid">Paid Course</option>
+        </select>
+        <input type="text" id="newCoursePrice" placeholder="ফি (যেমন: Free বা ₹499)" />
+      </div>
+      <button class="btn btn-primary" onclick="addNewCourse()">+ নতুন কোর্স ওয়েবসাইটে যোগ করুন</button>
+    </div>
+  </section>
+
+  <!-- Floating AI Study Assistant -->
+  <div class="ai-widget">
+    <div class="ai-box" id="aiBox">
+      <div style="font-weight:700; color:var(--primary); margin-bottom:8px;">🤖 AIMS AI স্টাডি অ্যাসিস্ট্যান্ট (24/7)</div>
+      <div class="ai-messages" id="aiMessages">
+        <div><b>AI:</b> নমস্কার! গণিত, বিজ্ঞান, কোডিং বা কুটির শিল্প—যেকোনো প্রশ্ন করুন।</div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <input type="text" id="aiInput" placeholder="প্রশ্ন লিখুন..." />
+        <button class="btn btn-primary" style="padding:8px 12px;" onclick="askAI()">Send</button>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="toggleAI()">🤖 AI টিউটর</button>
+  </div>
+
+  <footer>
+    <p id="uiFooter">© 2026 ABHIJEET INSTITUTE OF MATHEMATICS AND SCIENCE — All Rights Reserved & 100% Owner Controlled.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

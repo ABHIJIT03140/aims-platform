@@ -1,0 +1,8 @@
+{
+  "name": "ABHIJEET INSTITUTE OF MATHEMATICS AND SCIENCE",
+  "short_name": "AIMS",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050814",
+  "theme_color": "#00f2fe"
+}
