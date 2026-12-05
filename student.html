@@ -32,7 +32,11 @@
 </head>
 <body>
   <div class="container">
-    <div id="langMount"></div>
+    <div style="display:flex;justify-content:center;gap:10px;margin-bottom:24px;position:relative;z-index:100;">
+  <button type="button" class="lang-pill" data-lang="en" onclick="setLang('en')" style="border:1px solid #334155;background:#0f172a;color:#cbd5e1;padding:8px 20px;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer;">English</button>
+  <button type="button" class="lang-pill" data-lang="bn" onclick="setLang('bn')" style="border:1px solid #334155;background:#0f172a;color:#cbd5e1;padding:8px 20px;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer;">বাংলা</button>
+  <button type="button" class="lang-pill" data-lang="hi" onclick="setLang('hi')" style="border:1px solid #334155;background:#0f172a;color:#cbd5e1;padding:8px 20px;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer;">हिन्दी</button>
+</div>
 
     <div class="topbar">
       <a href="index.html" class="back" data-i18n="backGateway">মূল পোর্টালে ফিরে যান</a>
@@ -426,11 +430,6 @@ initLangBar();
 </script>
 
   <script>
-    if (typeof renderLangBar === "function") {
-      document.getElementById("langMount").innerHTML = renderLangBar();
-      applyLanguage();
-    }
-
     // Load saved open scratchpad note
     const pad = document.getElementById("openStudentScratchpad");
     if (pad) pad.value = localStorage.getItem("aims_open_scratchpad") || "";

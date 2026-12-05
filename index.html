@@ -99,7 +99,11 @@
   </style>
 </head>
 <body>
-  <div id="langMount"></div>
+  <div style="display:flex;justify-content:center;gap:10px;margin-bottom:24px;position:relative;z-index:100;">
+  <button type="button" class="lang-pill" data-lang="en" onclick="setLang('en')" style="border:1px solid #334155;background:#0f172a;color:#cbd5e1;padding:8px 20px;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer;">English</button>
+  <button type="button" class="lang-pill" data-lang="bn" onclick="setLang('bn')" style="border:1px solid #334155;background:#0f172a;color:#cbd5e1;padding:8px 20px;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer;">বাংলা</button>
+  <button type="button" class="lang-pill" data-lang="hi" onclick="setLang('hi')" style="border:1px solid #334155;background:#0f172a;color:#cbd5e1;padding:8px 20px;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer;">हिन्दी</button>
+</div>
 
   <div class="header">
     <span class="badge" data-i18n="badge">AIMS একাডেমিক ও রিসার্চ ইকোসিস্টেম</span>
@@ -409,7 +413,7 @@ initLangBar();
 </script>
 
   <script>
-    document.getElementById("langMount").innerHTML = renderLangBar();
+    
     applyLanguage();
   </script>
 </body>
