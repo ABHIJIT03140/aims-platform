@@ -5,53 +5,111 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AIMS | Abhijeet Institute of Mathematics & Science</title>
   <style>
-    body { margin:0; font-family:system-ui,sans-serif; background:#030712; color:#fff; }
-    .nav { display:flex; justify-content:space-between; align-items:center; padding:16px 28px; background:#0b1120; border-bottom:1px solid #1e293b; }
-    .logo { font-weight:900; font-size:20px; color:#38bdf8; text-decoration:none; }
-    .links a { color:#cbd5e1; text-decoration:none; margin-left:18px; font-size:14px; font-weight:600; }
-    .links a:hover { color:#38bdf8; }
-    .hero { text-align:center; padding:60px 20px 40px; max-width:900px; margin:auto; }
-    .hero h1 { font-size:clamp(28px,4vw,46px); margin:0 0 12px; background:linear-gradient(90deg,#fff,#38bdf8,#c084fc); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; max-width:1100px; margin:20px auto 60px; padding:0 20px; }
-    .card { display:block; background:#0b1120; border:1px solid #1e293b; border-radius:16px; padding:24px; text-decoration:none; color:#fff; transition:0.25s; }
-    .card:hover { border-color:#38bdf8; transform:translateY(-4px); }
-    .card h3 { margin:0 0 8px; color:#38bdf8; font-size:19px; }
-    .card p { margin:0 0 16px; color:#94a3b8; font-size:14px; line-height:1.5; }
-    .tag { font-size:13px; font-weight:700; color:#34d399; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #0f172a, #030712 75%);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+    .header { text-align: center; margin-bottom: 44px; max-width: 720px; }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(26px, 4vw, 44px);
+      font-weight: 900;
+      line-height: 1.2;
+      background: linear-gradient(90deg, #ffffff, #38bdf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    .sub { color: #94a3b8; font-size: 15px; }
+    .gateway-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 28px;
+      width: 100%;
+      max-width: 820px;
+    }
+    .portal-card {
+      background: linear-gradient(145deg, #0b1120, #111827);
+      border: 1px solid #1e293b;
+      border-radius: 22px;
+      padding: 38px 28px;
+      text-decoration: none;
+      color: #fff;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+    .portal-card:hover {
+      transform: translateY(-6px);
+      border-color: #38bdf8;
+      box-shadow: 0 25px 55px rgba(56, 189, 248, 0.2);
+    }
+    .portal-card.teacher:hover {
+      border-color: #c084fc;
+      box-shadow: 0 25px 55px rgba(192, 132, 252, 0.2);
+    }
+    .icon { font-size: 50px; margin-bottom: 16px; display: block; }
+    .portal-card h2 { font-size: 24px; margin-bottom: 10px; color: #38bdf8; }
+    .portal-card.teacher h2 { color: #c084fc; }
+    .portal-card p { color: #94a3b8; font-size: 14px; line-height: 1.6; margin-bottom: 24px; }
+    .enter-btn {
+      display: inline-block;
+      padding: 12px 26px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 14px;
+      background: #38bdf8;
+      color: #030712;
+    }
+    .portal-card.teacher .enter-btn { background: #c084fc; color: #030712; }
+    .footer-note { margin-top: 44px; font-size: 12px; color: #475569; cursor: pointer; }
   </style>
 </head>
 <body>
-  <nav class="nav">
-    <a href="index.html" class="logo">AIMS INSTITUTE</a>
-    <div class="links">
-      <a href="index.html">হোম</a>
-      <a href="courses.html">ব্যাচ ও কোর্স</a>
-      <a href="classroom.html">ক্লাসরুম ও কুইজ</a>
-      <a href="lab.html">AI ও গ্রাফ ল্যাব</a>
-    </div>
-  </nav>
-
-  <div class="hero">
+  <div class="header">
+    <span class="badge">AIMS DIGITAL LEARNING ECOSYSTEM</span>
     <h1>ABHIJEET INSTITUTE OF MATHEMATICS & SCIENCE</h1>
-    <p style="color:#94a3b8;font-size:16px;">যেকোনো একটি বিভাগে ক্লিক করুন—প্রতিটি ক্লিকে সম্পূর্ণ আলাদা নতুন পেজ খুলবে।</p>
+    <p class="sub">আপনার নির্ধারিত পোর্টাল নির্বাচন করে প্রবেশ করুন</p>
   </div>
 
-  <div class="grid">
-    <a href="courses.html" class="card">
-      <h3>🎓 ব্যাচ ও একাডেমিক কোর্স</h3>
-      <p>Class 1–12, JEE/NEET, B.Sc/M.Sc/Ph.D এবং AI প্রোগ্রামিং ব্যাচসমূহ।</p>
-      <span class="tag">কোর্স পেজে যান ➔</span>
+  <div class="gateway-grid">
+    <!-- Gateway 1: Student Panel -->
+    <a href="student.html" class="portal-card">
+      <span class="icon">🎓</span>
+      <h2>স্টুডেন্ট প্যানেল</h2>
+      <p>Gmail দিয়ে সাইন-আপ করে আপনার নিজস্ব কোর্স, ভিডিও লেকচার এবং অনলাইন পরীক্ষায় প্রবেশ করুন।</p>
+      <span class="enter-btn">স্টুডেন্ট প্রবেশ ➔</span>
     </a>
-    <a href="classroom.html" class="card">
-      <h3>🎥 ডিজিটাল ক্লাসরুম ও টেস্ট</h3>
-      <p>অধ্যায়ভিত্তিক ভিডিও লেকচার, স্মার্ট নোটস ও নেগেটিভ মার্কিং কুইজ।</p>
-      <span class="tag">ক্লাসরুম খুলুন ➔</span>
-    </a>
-    <a href="lab.html" class="card">
-      <h3>🚀 ফিউচার AI ও ম্যাথ গ্রাফ ল্যাব</h3>
-      <p>ভয়েস AI টিউটর, লাইভ গ্রাফ প্লটার, কোড রানার ও সার্টিফিকেট স্টুডিও।</p>
-      <span class="tag">ল্যাবে প্রবেশ করুন ➔</span>
+
+    <!-- Gateway 2: Teacher Panel -->
+    <a href="teacher.html" class="portal-card teacher">
+      <span class="icon">👨‍🏫</span>
+      <h2>টিচার প্যানেল</h2>
+      <p>অ্যাসিস্ট্যান্ট টিচারদের জন্য লাইভ ক্লাস বোর্ড, ভিডিও লেকচার আপলোড এবং শিক্ষার্থী উপস্থিতির পোর্টাল।</p>
+      <span class="enter-btn">টিচার প্রবেশ ➔</span>
     </a>
   </div>
+
+  <!-- Double-click on copyright text opens Owner Master Login -->
+  <div class="footer-note" ondblclick="window.location.href='admin.html'">© 2026 Abhijeet Institute of Mathematics & Science</div>
 </body>
 </html>

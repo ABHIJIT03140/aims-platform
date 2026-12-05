@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Master Control | AIMS</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: #030712; color: #fff; padding: 24px; }
+    .container { max-width: 1120px; margin: auto; }
+    .lock-box { max-width: 380px; margin: 80px auto; background: #0b1120; border: 1px solid #fbbf2455; border-radius: 18px; padding: 28px; text-align: center; }
+    input { width: 100%; padding: 12px; margin: 14px 0; border-radius: 10px; background: #050814; border: 1px solid #334155; color: #fff; text-align: center; }
+    .btn { background: #fbbf24; color: #030712; border: none; padding: 11px 20px; border-radius: 10px; font-weight: 800; cursor: pointer; width: 100%; }
+    .back { background: #1e293b; color: #fbbf24; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 13px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 22px 0; }
+    .stat-card { background: #0b1120; border: 1px solid #1e293b; border-radius: 14px; padding: 18px; }
+    .stat-num { font-size: 28px; font-weight: 900; margin-top: 6px; }
+    .panel { background: #0b1120; border: 1px solid #1e293b; border-radius: 16px; padding: 20px; margin-bottom: 22px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px; text-align: left; border-bottom: 1px solid #1e293b; font-size: 13px; }
+    th { background: #0f172a; color: #fbbf24; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Owner Password Gate -->
+    <div id="ownerLock" class="lock-box">
+      <h2 style="color:#fbbf24; margin:0;">👑 ওনার মাস্টার লগইন</h2>
+      <p style="color:#94a3b8; font-size:13px;">শুধুমাত্র প্রতিষ্ঠানের মালিক (Abhijit) সমস্ত স্টুডেন্ট, টিচার ও ডাটা দেখতে পারবেন।</p>
+      <input type="password" id="ownerPass" placeholder="ওনার পাসওয়ার্ড দিন (aims2026)">
+      <button class="btn" onclick="unlockOwner()">ড্যাশবোর্ড আনলক করুন ➔</button>
+    </div>
+
+    <!-- Full Master Dashboard (Only visible to Owner) -->
+    <div id="ownerDashboard" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <a href="index.html" class="back">← মূল গেটওয়েতে ফিরে যান</a>
+        <button onclick="location.reload()" style="background:#38bdf8;color:#030712;border:none;padding:8px 14px;border-radius:8px;font-weight:800;cursor:pointer;font-size:12px;">🔄 রিফ্রেশ সব ডাটা</button>
+      </div>
+
+      <h1 style="color:#fbbf24; margin:18px 0 6px;">👑 ওনার কমপ্লিট কন্ট্রোল ও মনিটরিং সেন্টার</h1>
+      <p style="color:#94a3b8; margin:0;">আপনি এখান থেকে সমস্ত স্টুডেন্ট লিস্ট, সমস্ত টিচার লিস্ট, আপলোড করা ভিডিও এবং রিয়েল-টাইম লগইন দেখতে পাচ্ছেন।</p>
+
+      <div class="stats">
+        <div class="stat-card"><span style="color:#94a3b8;font-size:13px;">মোট স্টুডেন্ট</span><div id="totalStudents" class="stat-num" style="color:#38bdf8;">0</div></div>
+        <div class="stat-card"><span style="color:#94a3b8;font-size:13px;">মোট টিচার</span><div id="totalTeachers" class="stat-num" style="color:#c084fc;">0</div></div>
+        <div class="stat-card"><span style="color:#94a3b8;font-size:13px;">মোট আপলোড ভিডিও</span><div id="totalVideos" class="stat-num" style="color:#34d399;">0</div></div>
+      </div>
+
+      <div class="panel">
+        <h3 style="color:#38bdf8;margin-top:0;">🎓 সম্পূর্ণ স্টুডেন্ট লিস্ট (All Students)</h3>
+        <table>
+          <thead><tr><th>#</th><th>নাম</th><th>Gmail আইডি</th><th>ভর্তিকৃত কোর্স</th><th>সর্বশেষ অনলাইন</th></tr></thead>
+          <tbody id="studentTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3 style="color:#c084fc;margin-top:0;">👨‍🏫 সম্পূর্ণ টিচার লিস্ট (All Assistant Teachers)</h3>
+        <table>
+          <thead><tr><th>#</th><th>শিক্ষকের নাম</th><th>Gmail আইডি</th><th>বিষয়</th><th>সর্বশেষ লগইন</th></tr></thead>
+          <tbody id="teacherTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3 style="color:#34d399;margin-top:0;">📡 লাইভ অ্যাক্টিভিটি ও লগইন মনিটর (কে কখন কী করছে)</h3>
+        <table>
+          <thead><tr><th>ভূমিকা</th><th>নাম</th><th>Gmail আইডি</th><th>কার্যকলাপ</th><th>সময়</th></tr></thead>
+          <tbody id="logTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function unlockOwner() {
+      const p = document.getElementById("ownerPass").value;
+      if (p === "aims2026") {
+        sessionStorage.setItem("aims_owner_unlocked", "true");
+        showOwnerDashboard();
+      } else {
+        alert("❌ ভুল পাসওয়ার্ড!");
+      }
+    }
+
+    function showOwnerDashboard() {
+      document.getElementById("ownerLock").style.display = "none";
+      document.getElementById("ownerDashboard").style.display = "block";
+
+      const students = JSON.parse(localStorage.getItem("aims_student_list") || "[]");
+      const teachers = JSON.parse(localStorage.getItem("aims_teacher_list") || "[]");
+      const videos = JSON.parse(localStorage.getItem("aims_teacher_uploads") || "[]");
+      const logs = JSON.parse(localStorage.getItem("aims_activity_logs") || "[]");
+
+      document.getElementById("totalStudents").innerText = students.length;
+      document.getElementById("totalTeachers").innerText = teachers.length;
+      document.getElementById("totalVideos").innerText = videos.length;
+
+      document.getElementById("studentTableBody").innerHTML = students.length === 0
+        ? "<tr><td colspan='5' style='color:#64748b;'>কোনো স্টুডেন্ট নেই।</td></tr>"
+        : students.map((s, i) => `<tr><td>${i+1}</td><td><b>${s.name}</b></td><td>${s.email}</td><td style="color:#34d399;">${s.course}</td><td>${s.joined}</td></tr>`).join("");
+
+      document.getElementById("teacherTableBody").innerHTML = teachers.length === 0
+        ? "<tr><td colspan='5' style='color:#64748b;'>কোনো টিচার নেই।</td></tr>"
+        : teachers.map((t, i) => `<tr><td>${i+1}</td><td><b>${t.name}</b></td><td>${t.email}</td><td style="color:#c084fc;">${t.sub}</td><td>${t.joined}</td></tr>`).join("");
+
+      document.getElementById("logTableBody").innerHTML = logs.length === 0
+        ? "<tr><td colspan='5' style='color:#64748b;'>কোনো অ্যাক্টিভিটি নেই।</td></tr>"
+        : logs.map(l => `<tr><td><b>${l.role}</b></td><td>${l.name}</td><td>${l.email}</td><td>${l.detail}</td><td style="color:#94a3b8;font-size:12px;">${l.time}</td></tr>`).join("");
+    }
+
+    if (sessionStorage.getItem("aims_owner_unlocked") === "true") {
+      showOwnerDashboard();
+    }
+  </script>
+</body>
+</html>

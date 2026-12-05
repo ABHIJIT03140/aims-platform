@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assistant Teacher Portal | AIMS</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: #030712; color: #fff; padding: 24px; }
+    .container { max-width: 1100px; margin: auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 10px; }
+    .back { background: #1e293b; color: #c084fc; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 13px; }
+    .auth-box {
+      max-width: 440px; margin: 50px auto; background: #0b1120; border: 1px solid #c084fc44;
+      border-radius: 20px; padding: 30px;
+    }
+    input, select {
+      width: 100%; padding: 12px; margin-bottom: 12px; border-radius: 10px;
+      background: #050814; border: 1px solid #334155; color: #fff; font-size: 14px;
+    }
+    .btn {
+      padding: 11px 18px; border-radius: 10px; border: none; font-weight: 800;
+      font-size: 13px; cursor: pointer; background: #c084fc; color: #030712;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 20px; }
+    .card { background: #0b1120; border: 1px solid #1e293b; border-radius: 16px; padding: 20px; }
+    canvas { background: #050814; border: 1px solid #334155; border-radius: 12px; width: 100%; cursor: crosshair; touch-action: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="index.html" class="back">← গেটওয়েতে ফিরে যান</a>
+      <div id="teacherStatus" style="color:#c084fc; font-weight:700; font-size:13px;"></div>
+    </div>
+
+    <!-- Teacher Login -->
+    <div id="teacherLoginBox" class="auth-box">
+      <h2 style="color:#c084fc; margin-top:0; text-align:center;">👨‍🏫 অ্যাসিস্ট্যান্ট টিচার লগইন</h2>
+      <p style="color:#94a3b8; font-size:13px; text-align:center; margin-bottom:18px;">পড়ানোর বোর্ড, ভিডিও আপলোড ও লাইভ ক্লাস পরিচালনার জন্য লগইন করুন।</p>
+      <input type="text" id="tName" placeholder="শিক্ষকের নাম">
+      <input type="email" id="tEmail" placeholder="শিক্ষকের Gmail আইডি">
+      <input type="text" id="tSub" placeholder="বিষয় (যেমন: Mathematics / Physics)">
+      <button class="btn" style="width:100%;" onclick="teacherLogin()">টিচার প্যানেলে প্রবেশ ➔</button>
+    </div>
+
+    <!-- Isolated Teacher Workspace -->
+    <div id="teacherWorkspace" style="display:none;">
+      <div style="background:linear-gradient(90deg,#1e1b4b,#311052); border:1px solid #c084fc44; padding:18px 22px; border-radius:16px;">
+        <h2 style="margin:0 0 4px;">স্বাগতম, <span id="tWelcomeName" style="color:#c084fc;"></span></h2>
+        <p style="margin:0; color:#cbd5e1; font-size:13px;">এখানে কেবল আপনার নিজস্ব ক্লাস বোর্ড, আপনার আপলোড করা ভিডিও এবং আপনার ক্লাসের দর্শক তালিকা দেখাবে।</p>
+      </div>
+
+      <div class="grid">
+        <!-- 1. Live Teaching Board -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="color:#38bdf8; margin:0;">🖊️ লাইভ টিচিং বোর্ড</h3>
+            <button onclick="clearBoard()" style="background:#ef4444; color:#fff; border:none; padding:5px 10px; border-radius:6px; cursor:pointer; font-size:12px;">বোর্ড মুছুন</button>
+          </div>
+          <canvas id="teachBoard" width="460" height="250"></canvas>
+          <div style="margin-top:12px;">
+            <a href="https://meet.google.com/new" target="_blank" class="btn" style="display:inline-block; text-decoration:none; background:#34d399;">🎥 সরাসরি লাইভ ক্লাস শুরু করুন ➔</a>
+          </div>
+        </div>
+
+        <!-- 2. Upload Video & See Who Watched My Videos -->
+        <div class="card">
+          <h3 style="color:#c084fc; margin-top:0;">📤 নতুন ভিডিও ক্লাস আপলোড</h3>
+          <select id="vidCourse">
+            <option value="Class 11-12 & JEE/NEET">Class 11–12 & JEE/NEET</option>
+            <option value="B.Sc / M.Sc Higher Maths">B.Sc / M.Sc Higher Maths</option>
+            <option value="AI & Python Programming">AI & Python Programming</option>
+          </select>
+          <input type="text" id="vidTitle" placeholder="ক্লাসের শিরোনাম (যেমন: Calculus Lecture 2)">
+          <input type="text" id="vidLink" placeholder="YouTube বা ভিডিও লিঙ্ক দিন">
+          <button class="btn" onclick="publishClass()">ভিডিও আপলোড করুন ➔</button>
+          <p id="uploadMsg" style="color:#34d399; font-size:13px; margin-top:8px;"></p>
+
+          <hr style="border-color:#1e293b; margin:16px 0;">
+          <h4 style="color:#fbbf24; margin:0 0 8px;">👁️ আপনার ক্লাস কে কে দেখছে (My Viewers):</h4>
+          <div id="myClassViewers" style="font-size:12px; color:#cbd5e1; max-height:140px; overflow-y:auto;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function logActivity(role, name, email, detail) {
+      const logs = JSON.parse(localStorage.getItem("aims_activity_logs") || "[]");
+      logs.unshift({ role, name, email, detail, time: new Date().toLocaleString("bn-IN") });
+      localStorage.setItem("aims_activity_logs", JSON.stringify(logs));
+    }
+
+    function teacherLogin() {
+      const name = document.getElementById("tName").value.trim();
+      const email = document.getElementById("tEmail").value.trim();
+      const sub = document.getElementById("tSub").value.trim();
+      if (!name || !email.includes("@")) return alert("নাম ও সঠিক Gmail দিন!");
+      const tObj = { name, email, sub };
+      sessionStorage.setItem("aims_current_teacher", JSON.stringify(tObj));
+
+      // Save to Owner's Master Teacher List
+      const tList = JSON.parse(localStorage.getItem("aims_teacher_list") || "[]");
+      const idx = tList.findIndex(t => t.email === email);
+      const entry = { name, email, sub, status: "Assistant Teacher", joined: new Date().toLocaleString("bn-IN") };
+      if (idx >= 0) tList[idx] = entry;
+      else tList.unshift(entry);
+      localStorage.setItem("aims_teacher_list", JSON.stringify(tList));
+
+      logActivity("Assistant Teacher Login", name, email, "টিচার প্যানেলে প্রবেশ করেছেন (" + sub + ")");
+      openTeacherWorkspace(tObj);
+    }
+
+    function openTeacherWorkspace(t) {
+      document.getElementById("teacherLoginBox").style.display = "none";
+      document.getElementById("teacherWorkspace").style.display = "block";
+      document.getElementById("tWelcomeName").innerText = t.name + " (" + t.sub + ")";
+      document.getElementById("teacherStatus").innerHTML = `● ${t.email} <button onclick="logoutTeacher()" style="margin-left:10px;background:#ef4444;color:#fff;border:none;padding:4px 10px;border-radius:6px;cursor:pointer;">লগআউট</button>`;
+      initBoard();
+      loadMyViewers(t.name);
+    }
+
+    function publishClass() {
+      const course = document.getElementById("vidCourse").value;
+      const title = document.getElementById("vidTitle").value.trim();
+      const link = document.getElementById("vidLink").value.trim();
+      if (!title || !link) return alert("শিরোনাম ও লিঙ্ক দিন!");
+      const t = JSON.parse(sessionStorage.getItem("aims_current_teacher"));
+      const uploads = JSON.parse(localStorage.getItem("aims_teacher_uploads") || "[]");
+      uploads.unshift({ teacher: t.name, teacherEmail: t.email, course, title, link, time: new Date().toLocaleString("bn-IN") });
+      localStorage.setItem("aims_teacher_uploads", JSON.stringify(uploads));
+      logActivity("Video Upload", t.name, t.email, "[" + course + "] ভিডিও আপলোড: " + title);
+      document.getElementById("uploadMsg").innerText = "✅ আপলোড সফল! কেবল '" + course + "' কোর্সের স্টুডেন্টরাই এটি দেখতে পাবে।";
+      document.getElementById("vidTitle").value = "";
+      document.getElementById("vidLink").value = "";
+    }
+
+    function loadMyViewers(teacherName) {
+      const views = JSON.parse(localStorage.getItem("aims_video_views") || "[]");
+      const myViews = views.filter(v => v.teacherName === teacherName);
+      const box = document.getElementById("myClassViewers");
+      box.innerHTML = myViews.length === 0
+        ? "<span style='color:#64748b;'>এখনো কোনো শিক্ষার্থী আপনার আপলোড করা ভিডিও দেখেনি।</span>"
+        : myViews.map(v => `<div style="padding:6px 0;border-bottom:1px solid #1e293b;">✅ <b>${v.studentName}</b> দেখেছেন: <i>${v.videoTitle}</i> <span style="color:#64748b;">(${v.time})</span></div>`).join("");
+    }
+
+    function initBoard() {
+      const c = document.getElementById("teachBoard");
+      const ctx = c.getContext("2d");
+      let drawing = false;
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 3;
+      c.onmousedown = (e) => { drawing = true; ctx.beginPath(); ctx.moveTo(e.offsetX, e.offsetY); };
+      c.onmousemove = (e) => { if (drawing) { ctx.lineTo(e.offsetX, e.offsetY); ctx.stroke(); } };
+      c.onmouseup = () => drawing = false;
+    }
+
+    function clearBoard() {
+      const c = document.getElementById("teachBoard");
+      c.getContext("2d").clearRect(0, 0, c.width, c.height);
+    }
+
+    function logoutTeacher() {
+      sessionStorage.removeItem("aims_current_teacher");
+      location.reload();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const saved = sessionStorage.getItem("aims_current_teacher");
+      if (saved) openTeacherWorkspace(JSON.parse(saved));
+    });
+  </script>
+</body>
+</html>
