@@ -7,109 +7,132 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #0f172a, #030712 75%);
-      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #111827 0%, #060913 75%);
+      color: #f8fafc;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 24px;
+      padding: 32px 20px;
     }
-    .header { text-align: center; margin-bottom: 44px; max-width: 720px; }
+    .header { text-align: center; margin-bottom: 48px; max-width: 780px; }
     .badge {
       display: inline-block;
-      background: rgba(56, 189, 248, 0.15);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #94a3b8;
+      border: 1px solid #1e293b;
+      background: rgba(15, 23, 42, 0.6);
       padding: 6px 16px;
-      border-radius: 30px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      margin-bottom: 14px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
     }
     h1 {
-      font-size: clamp(26px, 4vw, 44px);
-      font-weight: 900;
-      line-height: 1.2;
-      background: linear-gradient(90deg, #ffffff, #38bdf8, #c084fc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 10px;
+      font-size: clamp(24px, 3.8vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.25;
+      color: #ffffff;
+      margin-bottom: 14px;
     }
-    .sub { color: #94a3b8; font-size: 15px; }
+    .sub { color: #94a3b8; font-size: 15px; line-height: 1.6; }
     .gateway-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 28px;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
       width: 100%;
-      max-width: 820px;
+      max-width: 860px;
     }
     .portal-card {
-      background: linear-gradient(145deg, #0b1120, #111827);
+      background: rgba(15, 23, 42, 0.65);
       border: 1px solid #1e293b;
-      border-radius: 22px;
-      padding: 38px 28px;
+      border-radius: 12px;
+      padding: 36px 30px;
       text-decoration: none;
-      color: #fff;
-      text-align: center;
-      transition: all 0.3s ease;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s ease;
     }
     .portal-card:hover {
-      transform: translateY(-6px);
       border-color: #38bdf8;
-      box-shadow: 0 25px 55px rgba(56, 189, 248, 0.2);
+      background: rgba(15, 23, 42, 0.95);
+      transform: translateY(-3px);
     }
-    .portal-card.teacher:hover {
-      border-color: #c084fc;
-      box-shadow: 0 25px 55px rgba(192, 132, 252, 0.2);
+    .portal-card.teacher:hover { border-color: #a855f7; }
+    .role-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin-bottom: 12px;
     }
-    .icon { font-size: 50px; margin-bottom: 16px; display: block; }
-    .portal-card h2 { font-size: 24px; margin-bottom: 10px; color: #38bdf8; }
-    .portal-card.teacher h2 { color: #c084fc; }
-    .portal-card p { color: #94a3b8; font-size: 14px; line-height: 1.6; margin-bottom: 24px; }
+    .portal-card.teacher .role-tag { color: #c084fc; }
+    .portal-card h2 { font-size: 22px; font-weight: 700; margin-bottom: 12px; color: #ffffff; }
+    .portal-card p { color: #94a3b8; font-size: 14px; line-height: 1.65; margin-bottom: 28px; }
     .enter-btn {
       display: inline-block;
-      padding: 12px 26px;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 14px;
-      background: #38bdf8;
-      color: #030712;
+      padding: 12px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      text-align: center;
+      background: #f8fafc;
+      color: #060913;
+      transition: 0.2s;
     }
-    .portal-card.teacher .enter-btn { background: #c084fc; color: #030712; }
-    .footer-note { margin-top: 44px; font-size: 12px; color: #475569; cursor: pointer; }
+    .portal-card:hover .enter-btn { background: #38bdf8; color: #060913; }
+    .portal-card.teacher:hover .enter-btn { background: #c084fc; color: #060913; }
+    .footer-note {
+      margin-top: 56px;
+      font-size: 12px;
+      color: #475569;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
+  <div id="langMount"></div>
+
   <div class="header">
-    <span class="badge">AIMS DIGITAL LEARNING ECOSYSTEM</span>
-    <h1>ABHIJEET INSTITUTE OF MATHEMATICS & SCIENCE</h1>
-    <p class="sub">আপনার নির্ধারিত পোর্টাল নির্বাচন করে প্রবেশ করুন</p>
+    <span class="badge" data-i18n="badge">AIMS একাডেমিক ও রিসার্চ ইকোসিস্টেম</span>
+    <h1 data-i18n="title">ABHIJEET INSTITUTE OF MATHEMATICS & SCIENCE</h1>
+    <p class="sub" data-i18n="sub">আপনার পছন্দের ভাষা এবং নির্ধারিত পোর্টাল নির্বাচন করে প্রবেশ করুন</p>
   </div>
 
   <div class="gateway-grid">
-    <!-- Gateway 1: Student Panel -->
     <a href="student.html" class="portal-card">
-      <span class="icon">🎓</span>
-      <h2>স্টুডেন্ট প্যানেল</h2>
-      <p>Gmail দিয়ে সাইন-আপ করে আপনার নিজস্ব কোর্স, ভিডিও লেকচার এবং অনলাইন পরীক্ষায় প্রবেশ করুন।</p>
-      <span class="enter-btn">স্টুডেন্ট প্রবেশ ➔</span>
+      <div>
+        <div class="role-tag">ACADEMIC LEARNER</div>
+        <h2 data-i18n="stuTitle">স্টুডেন্ট প্যানেল</h2>
+        <p data-i18n="stuDesc">লগইন ছাড়াই উন্মুক্ত ডেমো ক্লাস ও স্টাডি নোটস দেখুন এবং Gmail ভেরিফিকেশনের মাধ্যমে পূর্ণাঙ্গ কোর্সে যুক্ত হোন।</p>
+      </div>
+      <span class="enter-btn" data-i18n="stuBtn">স্টুডেন্ট প্যানেলে প্রবেশ করুন</span>
     </a>
 
-    <!-- Gateway 2: Teacher Panel -->
     <a href="teacher.html" class="portal-card teacher">
-      <span class="icon">👨‍🏫</span>
-      <h2>টিচার প্যানেল</h2>
-      <p>অ্যাসিস্ট্যান্ট টিচারদের জন্য লাইভ ক্লাস বোর্ড, ভিডিও লেকচার আপলোড এবং শিক্ষার্থী উপস্থিতির পোর্টাল।</p>
-      <span class="enter-btn">টিচার প্রবেশ ➔</span>
+      <div>
+        <div class="role-tag">FACULTY & INSTRUCTOR</div>
+        <h2 data-i18n="teachTitle">টিচার ও ফ্যাকাল্টি প্যানেল</h2>
+        <p data-i18n="teachDesc">অ্যাসিস্ট্যান্ট টিচারদের জন্য লাইভ ডিজিটাল বোর্ড, লেকচার আপলোড এবং শিক্ষার্থী উপস্থিতি পরিচালনার কর্মক্ষেত্র।</p>
+      </div>
+      <span class="enter-btn" data-i18n="teachBtn">টিচার প্যানেলে প্রবেশ করুন</span>
     </a>
   </div>
 
-  <!-- Double-click on copyright text opens Owner Master Login -->
-  <div class="footer-note" ondblclick="window.location.href='admin.html'">© 2026 Abhijeet Institute of Mathematics & Science</div>
+  <div class="footer-note" ondblclick="window.location.href='admin.html'">© 2026 Abhijeet Institute of Mathematics & Science. All Rights Reserved.</div>
+
+  <script src="js/i18n-auth.js"></script>
+  <script>
+    document.getElementById("langMount").innerHTML = renderLangBar();
+    applyLanguage();
+  </script>
 </body>
 </html>

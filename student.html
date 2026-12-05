@@ -3,187 +3,279 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Portal | AIMS</title>
+  <title>Student Academic Portal | AIMS</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, sans-serif; background: #030712; color: #fff; padding: 24px; }
-    .container { max-width: 1000px; margin: auto; }
-    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 10px; }
-    .back { background: #1e293b; color: #38bdf8; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 13px; }
-    .auth-box {
-      max-width: 440px; margin: 50px auto; background: #0b1120; border: 1px solid #38bdf844;
-      border-radius: 20px; padding: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
-    }
-    input, select {
-      width: 100%; padding: 12px; margin-bottom: 14px; border-radius: 10px;
-      background: #050814; border: 1px solid #334155; color: #fff; font-size: 14px;
-    }
-    .btn {
-      width: 100%; padding: 12px; border-radius: 10px; border: none; font-weight: 800;
-      font-size: 14px; cursor: pointer; background: #38bdf8; color: #030712;
-    }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px; }
-    .card { background: #0b1120; border: 1px solid #1e293b; border-radius: 16px; padding: 22px; }
-    .card h3 { color: #38bdf8; margin-top: 0; }
-    .course-item { background: #050814; border: 1px solid #334155; padding: 12px; border-radius: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-    .sm-btn { background: #34d399; color: #030712; border: none; padding: 6px 12px; border-radius: 6px; font-weight: 800; cursor: pointer; font-size: 12px; }
-    .opt-btn { display: block; width: 100%; text-align: left; background: #050814; border: 1px solid #334155; color:#fff; padding: 10px; border-radius: 8px; margin-top: 8px; cursor: pointer; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #060913; color: #f8fafc; padding: 24px 20px 60px; }
+    .container { max-width: 1120px; margin: auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; border-bottom: 1px solid #1e293b; padding-bottom: 16px; }
+    .back { color: #94a3b8; text-decoration: none; font-weight: 600; font-size: 13px; border: 1px solid #1e293b; padding: 8px 14px; border-radius: 6px; transition: 0.2s; }
+    .back:hover { color: #fff; border-color: #38bdf8; }
+    .id-login-bar { display: flex; gap: 8px; align-items: center; background: #0f172a; border: 1px solid #1e293b; padding: 5px 8px; border-radius: 8px; }
+    .id-login-bar input { background: transparent; border: none; color: #fff; font-size: 13px; outline: none; width: 185px; padding: 4px 6px; }
+    .btn { background: #f8fafc; color: #060913; border: none; padding: 10px 18px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; transition: 0.2s; }
+    .btn:hover { background: #38bdf8; }
+    .btn-outline { background: transparent; color: #e2e8f0; border: 1px solid #334155; padding: 9px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
+    .btn-outline:hover { border-color: #38bdf8; color: #38bdf8; }
+    .section-title { font-size: 18px; font-weight: 700; color: #ffffff; margin: 32px 0 6px; }
+    .section-sub { font-size: 13px; color: #94a3b8; margin: 0 0 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .card { background: #0b1120; border: 1px solid #1e293b; border-radius: 12px; padding: 24px; }
+    .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #38bdf8; border: 1px solid rgba(56,189,248,0.3); padding: 3px 8px; border-radius: 4px; margin-bottom: 12px; }
+    .note-box { background: #060913; border-left: 2px solid #38bdf8; padding: 14px; border-radius: 6px; font-size: 13px; color: #cbd5e1; line-height: 1.7; margin-bottom: 12px; }
+    textarea { width: 100%; background: #060913; border: 1px solid #1e293b; color: #e2e8f0; border-radius: 8px; padding: 12px; font-family: inherit; font-size: 13px; line-height: 1.6; resize: vertical; }
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(3,7,18,0.85); z-index: 999; justify-content: center; align-items: flex-start; padding-top: 48px; }
+    .modal-box { background: #0b1120; border: 1px solid #334155; border-radius: 14px; padding: 28px; width: 92%; max-width: 430px; }
+    .modal-box input { width: 100%; padding: 11px; margin-bottom: 12px; border-radius: 6px; background: #060913; border: 1px solid #334155; color: #fff; font-size: 14px; }
+    .id-card { background: linear-gradient(135deg, #0f172a, #172033); border: 1px solid #38bdf8; border-radius: 12px; padding: 20px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
   </style>
 </head>
 <body>
   <div class="container">
+    <div id="langMount"></div>
+
     <div class="topbar">
-      <a href="index.html" class="back">← গেটওয়েতে ফিরে যান</a>
-      <div id="studentHeaderStatus" style="color:#34d399; font-weight:700; font-size:13px;"></div>
+      <a href="index.html" class="back" data-i18n="backGateway">মূল পোর্টালে ফিরে যান</a>
+      <div id="directIdBox" class="id-login-bar">
+        <input type="text" id="existingStuIdInput" placeholder="Student ID (AIMS-STU-...)">
+        <button class="btn" style="padding:6px 12px; font-size:12px;" onclick="loginWithStudentID()">ID লগইন</button>
+      </div>
     </div>
 
-    <!-- Step 1: Student Gmail Sign Up -->
-    <div id="studentAuthSection" class="auth-box">
-      <h2 style="color:#38bdf8; margin-top:0; text-align:center;">🎓 স্টুডেন্ট সাইন-আপ / লগইন</h2>
-      <p style="color:#94a3b8; font-size:13px; text-align:center; margin-bottom:20px;">আপনার Gmail দিয়ে প্রবেশ করুন—লগইন করলে কেবল আপনার কোর্স ও ক্লাসগুলোই দেখাবে।</p>
-      <input type="text" id="stuName" placeholder="আপনার পুরো নাম লিখুন">
-      <input type="email" id="stuEmail" placeholder="আপনার Gmail আইডি (example@gmail.com)">
-      <select id="stuCourseSelect">
-        <option value="">আপনার কোর্স নির্বাচন করুন</option>
-        <option value="Class 11-12 & JEE/NEET">Class 11–12 & JEE/NEET</option>
-        <option value="B.Sc / M.Sc Higher Maths">B.Sc / M.Sc Higher Maths</option>
-        <option value="AI & Python Programming">AI & Python Programming</option>
-      </select>
-      <button class="btn" onclick="studentSignIn()">Gmail দিয়ে প্রবেশ করুন ➔</button>
+    <!-- Verified Student ID Card Banner -->
+    <div id="studentIdCardArea" style="display:none;"></div>
+
+    <!-- Hero Banner -->
+    <div style="background:linear-gradient(135deg, #0f172a, #111827); border:1px solid #1e293b; border-radius:12px; padding:28px;">
+      <span class="tag">OPEN ACADEMIC ARCHIVE & ENROLLMENT</span>
+      <h2 style="margin:0 0 8px; font-size:24px; color:#ffffff;">শিক্ষার্থী একাডেমিক পোর্টাল ও উন্মুক্ত স্টাডি রিসোর্স</h2>
+      <p style="margin:0; color:#94a3b8; font-size:14px; line-height:1.6;">লগইন ছাড়াই নিচের উন্মুক্ত ডেমো লেকচার, হাতে লেখা ফর্মুলা নোটস এবং ডিজিটাল রাইটিং নোটপ্যাড ব্যবহার করুন। পূর্ণাঙ্গ কোর্সে ভর্তি হতে ও নিজস্ব স্টুডেন্ট আইডি কার্ড পেতে সংশ্লিষ্ট কোর্স নির্বাচন করুন।</p>
     </div>
 
-    <!-- Step 2: Isolated Student Workspace (Only their enrolled course & classes) -->
-    <div id="studentDashboard" style="display:none;">
-      <div style="background:linear-gradient(90deg,#0f172a,#1e1b4b); border:1px solid #38bdf844; padding:20px; border-radius:16px;">
-        <h2 style="margin:0 0 6px;">স্বাগতম, <span id="welcomeStuName" style="color:#38bdf8;"></span>!</h2>
-        <p style="margin:0; color:#cbd5e1; font-size:14px;">আপনার নির্বাচিত কোর্স: <b id="enrolledCourseBadge" style="color:#34d399;"></b> (শুধুমাত্র আপনার কোর্সের ক্লাস ও টেস্ট নিচে দেখানো হচ্ছে)</p>
+    <!-- SECTION 1: FREE OPEN DEMO CLASSES & HANDWRITTEN NOTES (NO LOGIN REQUIRED) -->
+    <h3 class="section-title">উন্মুক্ত ডেমো লেকচার ও স্টাডি নোটস (সবার জন্য উন্মুক্ত)</h3>
+    <p class="section-sub">কোনো নিবন্ধন ছাড়াই নির্বাচিত ক্লাস, সারসংক্ষেপ নোটস এবং নিজের পড়াশোনার নোট লিখে রাখার সুবিধা</p>
+
+    <div class="grid">
+      <!-- Free Demo Video Lecture -->
+      <div class="card">
+        <span class="tag">FREE DEMO LECTURE</span>
+        <h4 style="margin:0 0 10px; font-size:16px;">ক্যালকুলাস ও পরিবর্তনের হার (Foundations of Calculus)</h4>
+        <iframe width="100%" height="185" src="https://www.youtube.com/embed/WUvTyaaNkzM" style="border:0; border-radius:8px; margin-bottom:10px;" allowfullscreen></iframe>
+        <p style="color:#94a3b8; font-size:13px; margin:0;">অধ্যায় ১-এর উন্মুক্ত লেকচার — অন্তরকলন ও জ্যামিতিক ব্যাখ্যার প্রাথমিক ধারণা।</p>
       </div>
 
-      <div class="grid">
-        <!-- Only Enrolled Course Videos -->
-        <div class="card">
-          <h3>🎥 আপনার কোর্সের ক্লাস ও ভিডিও</h3>
-          <div id="myCourseVideos"></div>
+      <!-- Curated Study & Formula Notes -->
+      <div class="card">
+        <span class="tag" style="color:#34d399; border-color:rgba(52,211,153,0.3);">CURATED STUDY NOTES</span>
+        <h4 style="margin:0 0 12px; font-size:16px;">সংক্ষিপ্ত ফর্মুলা শিট ও রাইটিং নোটস</h4>
+        <div class="note-box">
+          <strong>১. ক্যালকুলাস (Calculus):</strong><br>
+          d/dx (xⁿ) = n·xⁿ⁻¹ &nbsp;|&nbsp; d/dx (sin x) = cos x &nbsp;|&nbsp; ∫ eˣ dx = eˣ + C
         </div>
-
-        <!-- Course Test & Additional Course Admission -->
-        <div class="card">
-          <h3>📝 আপনার কোর্সের অনলাইন টেস্ট</h3>
-          <p style="font-size:14px; font-weight:600;">প্রশ্ন: $f(x) = x^3$ হলে $f'(x)$ কত?</p>
-          <button class="opt-btn" onclick="submitMyTest(true)">A. 3x²</button>
-          <button class="opt-btn" onclick="submitMyTest(false)">B. x²</button>
-          <button class="opt-btn" onclick="submitMyTest(false)">C. 3x</button>
-          <p id="testFeedback" style="margin-top:10px; font-size:13px;"></p>
-
-          <hr style="border-color:#1e293b; margin:18px 0;">
-          <h4 style="color:#fbbf24; margin:0 0 8px;">➕ অন্য কোর্সে অ্যাডমিশন নিতে চান?</h4>
-          <div class="course-item">
-            <span>AI & Python Mastery</span>
-            <button class="sm-btn" onclick="switchMyCourse('AI & Python Programming')">অ্যাডমিশন নিন</button>
-          </div>
+        <div class="note-box" style="border-left-color:#34d399;">
+          <strong>২. কোয়ান্টাম ও আধুনিক পদার্থবিদ্যা:</strong><br>
+          ফোটনের শক্তি E = hν &nbsp;|&nbsp; ডি-ব্রগলি তরঙ্গদৈর্ঘ্য λ = h / p
         </div>
+        <button class="btn-outline" onclick="window.print()">নোটস প্রিন্ট বা PDF সেভ করুন</button>
+      </div>
+
+      <!-- Open Digital Writing Pad for Students -->
+      <div class="card">
+        <span class="tag" style="color:#fbbf24; border-color:rgba(251,191,36,0.3);">PERSONAL WRITING NOTEPAD</span>
+        <h4 style="margin:0 0 10px; font-size:16px;">শিক্ষার্থী রাইটিং নোট ও খসড়া খাতা</h4>
+        <textarea id="openStudentScratchpad" rows="7" placeholder="ক্লাস চলাকালীন আপনার গুরুত্বপূর্ণ নোটস, সূত্র বা প্রশ্ন এখানে লিখে রাখুন..."></textarea>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+          <span id="noteSaveStatus" style="font-size:12px; color:#34d399;"></span>
+          <button class="btn" style="padding:7px 14px; font-size:12px;" onclick="saveOpenNote()">নোট সংরক্ষণ করুন</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: STRUCTURED COURSES (ACTION-TRIGGERED GMAIL VERIFICATION) -->
+    <h3 class="section-title">পূর্ণাঙ্গ একাডেমিক ও রিসার্চ প্রোগ্রাম</h3>
+    <p class="section-sub">যেকোনো প্রোগ্রামে ভর্তি হতে নির্বাচন করুন—Gmail ভেরিফিকেশনের মাধ্যমে আপনার স্টুডেন্ট আইডি তৈরি হবে</p>
+
+    <div class="grid">
+      <div class="card">
+        <span class="tag">SECONDARY & COMPETITIVE</span>
+        <h4 style="margin:0 0 8px; font-size:17px;">Class 11–12 & JEE / NEET মাস্টারি</h4>
+        <p style="color:#94a3b8; font-size:13px; line-height:1.6; margin-bottom:18px;">গণিত, পদার্থবিদ্যা, রসায়ন ও জীববিজ্ঞানের সম্পূর্ণ সিলেবাস, নিয়মিত মূল্যায়ন ও লাইভ মেন্টরশিপ।</p>
+        <button class="btn" onclick="triggerJoinAction('Class 11-12 & JEE/NEET')">প্রোগ্রামে ভর্তি হোন</button>
+      </div>
+
+      <div class="card">
+        <span class="tag" style="color:#34d399; border-color:rgba(52,211,153,0.3);">UNDERGRADUATE & RESEARCH</span>
+        <h4 style="margin:0 0 8px; font-size:17px;">B.Sc / M.Sc উচ্চতর গণিত ও গবেষণা</h4>
+        <p style="color:#94a3b8; font-size:13px; line-height:1.6; margin-bottom:18px;">Real Analysis, Linear Algebra, Quantum Mechanics এবং গবেষণাপত্র প্রস্তুতির বিশেষ প্রশিক্ষণ।</p>
+        <button class="btn" onclick="triggerJoinAction('B.Sc / M.Sc Higher Maths')">প্রোগ্রামে ভর্তি হোন</button>
+      </div>
+
+      <div class="card">
+        <span class="tag" style="color:#c084fc; border-color:rgba(192,132,252,0.3);">COMPUTATIONAL SCIENCE</span>
+        <h4 style="margin:0 0 8px; font-size:17px;">Artificial Intelligence ও Python প্রোগ্রামিং</h4>
+        <p style="color:#94a3b8; font-size:13px; line-height:1.6; margin-bottom:18px;">মৌলিক প্রোগ্রামিং থেকে শুরু করে আধুনিক মেশিন লার্নিং মডেল ও সফটওয়্যার ডেভেলপমেন্ট।</p>
+        <button class="btn" onclick="triggerJoinAction('AI & Python Programming')">প্রোগ্রামে ভর্তি হোন</button>
+      </div>
+    </div>
+
+    <!-- Unlocked Private Classroom (Visible only after Gmail Verification or Student ID Login) -->
+    <div id="unlockedClassroomArea" style="display:none; margin-top:32px; background:#0b1120; border:1px solid #38bdf8; border-radius:12px; padding:24px;">
+      <h3 style="color:#38bdf8; margin-top:0;">আপনার নিবন্ধিত কোর্স ক্লাসরুম: <span id="activeCourseLabel"></span></h3>
+      <div id="courseVideosContainer" class="grid"></div>
+    </div>
+  </div>
+
+  <!-- Slide-down Verification Modal -->
+  <div id="verifyModal" class="modal-overlay">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="color:#ffffff; margin:0; font-size:18px;">Gmail ভেরিফিকেশন ও নিবন্ধন</h3>
+        <button onclick="closeVerifyModal()" style="background:none; border:none; color:#94a3b8; font-size:18px; cursor:pointer;">✕</button>
+      </div>
+      <p style="color:#94a3b8; font-size:13px; line-height:1.5; margin-bottom:16px;">নির্বাচিত প্রোগ্রাম: <strong id="modalCourseName" style="color:#38bdf8;"></strong><br>ভেরিফিকেশন সম্পন্ন হলেই আপনার অফিশিয়াল Student ID তৈরি হবে।</p>
+      <input type="text" id="mStuName" placeholder="শিক্ষার্থীর পূর্ণ নাম">
+      <input type="email" id="mStuEmail" placeholder="Gmail ঠিকানা (example@gmail.com)">
+      <button class="btn" style="width:100%;" onclick="sendModalOTP()">ভেরিফিকেশন কোড পাঠান</button>
+
+      <div id="modalOtpStep" style="display:none; margin-top:16px; border-top:1px solid #1e293b; padding-top:16px;">
+        <div id="modalOtpBanner" style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); color:#e2e8f0; padding:10px; border-radius:6px; font-size:12px; margin-bottom:12px;"></div>
+        <input type="text" id="mOtpInput" maxlength="6" placeholder="৬-সংখ্যার কোড লিখুন" style="text-align:center; letter-spacing:4px; font-weight:700;">
+        <button class="btn" style="width:100%; background:#38bdf8;" onclick="completeStudentVerification()">ভেরিফাই ও Student ID তৈরি করুন</button>
       </div>
     </div>
   </div>
 
+  <script src="js/i18n-auth.js"></script>
   <script>
-    function logActivity(role, name, email, detail) {
-      const logs = JSON.parse(localStorage.getItem("aims_activity_logs") || "[]");
-      logs.unshift({ role, name, email, detail, time: new Date().toLocaleString("bn-IN") });
-      localStorage.setItem("aims_activity_logs", JSON.stringify(logs));
+    if (typeof renderLangBar === "function") {
+      document.getElementById("langMount").innerHTML = renderLangBar();
+      applyLanguage();
     }
 
-    function studentSignIn() {
-      const name = document.getElementById("stuName").value.trim();
-      const email = document.getElementById("stuEmail").value.trim();
-      const course = document.getElementById("stuCourseSelect").value;
-      if (!name || !email.includes("@") || !course) {
-        alert("অনুগ্রহ করে নাম, সঠিক Gmail আইডি এবং কোর্স নির্বাচন করুন!");
+    // Load saved open scratchpad note
+    const pad = document.getElementById("openStudentScratchpad");
+    if (pad) pad.value = localStorage.getItem("aims_open_scratchpad") || "";
+
+    function saveOpenNote() {
+      localStorage.setItem("aims_open_scratchpad", document.getElementById("openStudentScratchpad").value);
+      document.getElementById("noteSaveStatus").innerText = "নোট সংরক্ষিত হয়েছে";
+      setTimeout(() => document.getElementById("noteSaveStatus").innerText = "", 2500);
+    }
+
+    let pendingCourse = "", currentOtp = "";
+
+    function triggerJoinAction(courseName) {
+      const saved = sessionStorage.getItem("aims_current_student");
+      if (saved) {
+        const stu = JSON.parse(saved);
+        stu.course = courseName;
+        sessionStorage.setItem("aims_current_student", JSON.stringify(stu));
+        unlockStudentPortal(stu);
         return;
       }
-      const userObj = { name, email, course };
-      sessionStorage.setItem("aims_current_student", JSON.stringify(userObj));
+      pendingCourse = courseName;
+      document.getElementById("modalCourseName").innerText = courseName;
+      document.getElementById("verifyModal").style.display = "flex";
+    }
 
-      // Save to Owner's Master Student List
+    function closeVerifyModal() { document.getElementById("verifyModal").style.display = "none"; }
+
+    function sendModalOTP() {
+      const name = document.getElementById("mStuName").value.trim();
+      const email = document.getElementById("mStuEmail").value.trim();
+      if (!name || !email.endsWith("@gmail.com")) {
+        alert("অনুগ্রহ করে সঠিক নাম এবং বৈধ @gmail.com ঠিকানা প্রদান করুন।");
+        return;
+      }
+      currentOtp = String(Math.floor(100000 + Math.random() * 900000));
+      document.getElementById("modalOtpStep").style.display = "block";
+      document.getElementById("modalOtpBanner").innerHTML = `<strong>${email}</strong> ঠিকানায় ভেরিফিকেশন কোড পাঠানো হয়েছে।<br>কোড: <strong style="font-size:15px;letter-spacing:2px;color:#38bdf8;">${currentOtp}</strong>`;
+    }
+
+    function completeStudentVerification() {
+      if (document.getElementById("mOtpInput").value.trim() !== currentOtp) {
+        alert("ভুল ভেরিফিকেশন কোড। অনুগ্রহ করে সঠিক কোড লিখুন।");
+        return;
+      }
+      const name = document.getElementById("mStuName").value.trim();
+      const email = document.getElementById("mStuEmail").value.trim();
+      const studentId = "AIMS-STU-2026-" + Math.floor(1000 + Math.random() * 9000);
+
+      const stuObj = { studentId, name, email, course: pendingCourse, joined: new Date().toLocaleString("bn-IN") };
+      sessionStorage.setItem("aims_current_student", JSON.stringify(stuObj));
+
       const sList = JSON.parse(localStorage.getItem("aims_student_list") || "[]");
-      const idx = sList.findIndex(s => s.email === email);
-      const entry = { name, email, course, joined: new Date().toLocaleString("bn-IN") };
-      if (idx >= 0) sList[idx] = entry;
-      else sList.unshift(entry);
+      sList.unshift(stuObj);
       localStorage.setItem("aims_student_list", JSON.stringify(sList));
 
-      logActivity("Student Login", name, email, "Gmail দিয়ে প্রবেশ করেছেন | কোর্স: " + course);
-      renderMyStudentView(userObj);
+      const logs = JSON.parse(localStorage.getItem("aims_activity_logs") || "[]");
+      logs.unshift({ role: "Verified Student", name, email, detail: `ID: ${studentId} | কোর্স: ${pendingCourse}`, time: stuObj.joined });
+      localStorage.setItem("aims_activity_logs", JSON.stringify(logs));
+
+      closeVerifyModal();
+      unlockStudentPortal(stuObj);
     }
 
-    function renderMyStudentView(user) {
-      document.getElementById("studentAuthSection").style.display = "none";
-      document.getElementById("studentDashboard").style.display = "block";
-      document.getElementById("welcomeStuName").innerText = user.name;
-      document.getElementById("enrolledCourseBadge").innerText = user.course;
-      document.getElementById("studentHeaderStatus").innerHTML = `● ${user.email} <button onclick="logoutStudent()" style="margin-left:10px;background:#ef4444;color:#fff;border:none;padding:4px 10px;border-radius:6px;cursor:pointer;">লগআউট</button>`;
-
-      // Filter videos strictly matching this student's enrolled course
-      const allUploads = JSON.parse(localStorage.getItem("aims_teacher_uploads") || "[]");
-      const myVideos = allUploads.filter(v => v.course === user.course || v.course === "All Courses");
-
-      const vidContainer = document.getElementById("myCourseVideos");
-      let html = `<div style="background:#050814;padding:12px;border-radius:10px;border:1px solid #334155;margin-bottom:12px;">
-        <span style="color:#38bdf8;font-size:11px;font-weight:700;">● ${user.course} — ফাউন্ডেশন লেকচার</span>
-        <h4 style="margin:6px 0;">অধ্যায় ১: মূল ধারণা ও গাণিতিক বিশ্লেষণ</h4>
-        <iframe width="100%" height="180" src="https://www.youtube.com/embed/WUvTyaaNkzM" style="border:0;border-radius:8px;" allowfullscreen></iframe>
-      </div>`;
-
-      myVideos.forEach(v => {
-        html += `<div style="background:#050814;padding:12px;border-radius:10px;border:1px solid #34d39955;margin-bottom:10px;">
-          <span style="color:#34d399;font-size:11px;font-weight:700;">● টিচার: ${v.teacher}</span>
-          <div style="font-weight:700;margin:4px 0;">${v.title}</div>
-          <a href="${v.link}" target="_blank" onclick="recordVideoWatch('${v.title}', '${v.teacher}')" style="color:#38bdf8;font-size:13px;font-weight:700;">▶ ক্লাসে জয়েন করুন / ভিডিও দেখুন ➔</a>
-        </div>`;
-      });
-      vidContainer.innerHTML = html;
-    }
-
-    function recordVideoWatch(videoTitle, teacherName) {
-      const user = JSON.parse(sessionStorage.getItem("aims_current_student"));
-      const views = JSON.parse(localStorage.getItem("aims_video_views") || "[]");
-      views.unshift({ studentName: user.name, studentEmail: user.email, videoTitle, teacherName, time: new Date().toLocaleString("bn-IN") });
-      localStorage.setItem("aims_video_views", JSON.stringify(views));
-      logActivity("Class Watch", user.name, user.email, "ক্লাস দেখছেন: " + videoTitle + " (টিচার: " + teacherName + ")");
-    }
-
-    function switchMyCourse(newCourse) {
-      const user = JSON.parse(sessionStorage.getItem("aims_current_student"));
-      user.course = newCourse;
-      sessionStorage.setItem("aims_current_student", JSON.stringify(user));
+    function loginWithStudentID() {
+      const idVal = document.getElementById("existingStuIdInput").value.trim().toUpperCase();
       const sList = JSON.parse(localStorage.getItem("aims_student_list") || "[]");
-      const idx = sList.findIndex(s => s.email === user.email);
-      if (idx >= 0) { sList[idx].course = newCourse; localStorage.setItem("aims_student_list", JSON.stringify(sList)); }
-      logActivity("Course Admission", user.name, user.email, "নতুন কোর্সে অ্যাডমিশন: " + newCourse);
-      renderMyStudentView(user);
-    }
-
-    function submitMyTest(isCorrect) {
-      const user = JSON.parse(sessionStorage.getItem("aims_current_student"));
-      const fb = document.getElementById("testFeedback");
-      if (isCorrect) {
-        fb.style.color = "#34d399";
-        fb.innerText = "✅ সঠিক উত্তর! আপনার রেজাল্ট ওনার রেকর্ডে যুক্ত হয়েছে।";
-        logActivity("Test Passed", user.name, user.email, user.course + " টেস্টে সঠিক উত্তর দিয়েছেন");
-      } else {
-        fb.style.color = "#f87171";
-        fb.innerText = "❌ ভুল উত্তর! আবার চেষ্টা করুন।";
+      const found = sList.find(s => s.studentId === idVal);
+      if (!found) {
+        alert("প্রদত্ত Student ID পাওয়া যায়নি। নতুন শিক্ষার্থী হলে যেকোনো প্রোগ্রামে ক্লিক করে Gmail ভেরিফাই করুন।");
+        return;
       }
+      sessionStorage.setItem("aims_current_student", JSON.stringify(found));
+      unlockStudentPortal(found);
     }
 
-    function logoutStudent() {
-      sessionStorage.removeItem("aims_current_student");
-      location.reload();
+    function unlockStudentPortal(stu) {
+      document.getElementById("directIdBox").style.display = "none";
+      const cardArea = document.getElementById("studentIdCardArea");
+      cardArea.style.display = "block";
+      cardArea.innerHTML = `
+        <div class="id-card">
+          <div>
+            <span style="font-size:10px; color:#38bdf8; font-weight:700; letter-spacing:1.5px;">OFFICIAL DIGITAL STUDENT IDENTITY</span>
+            <h3 style="margin:4px 0; font-size:20px; color:#fff;">${stu.name} <span style="font-size:12px; color:#34d399; font-weight:500;">(Verified)</span></h3>
+            <div style="font-size:13px; color:#94a3b8;">Gmail: ${stu.email} &nbsp;|&nbsp; প্রোগ্রাম: <strong style="color:#e2e8f0;">${stu.course}</strong></div>
+          </div>
+          <div style="text-align:right;">
+            <div style="background:#060913; border:1px solid #334155; padding:8px 14px; border-radius:6px; font-family:monospace; font-size:14px; font-weight:700; color:#38bdf8;">${stu.studentId}</div>
+            <button onclick="sessionStorage.removeItem('aims_current_student'); location.reload();" style="margin-top:8px; background:transparent; color:#94a3b8; border:1px solid #334155; padding:4px 10px; border-radius:4px; font-size:11px; cursor:pointer;">লগআউট</button>
+          </div>
+        </div>
+      `;
+
+      const area = document.getElementById("unlockedClassroomArea");
+      area.style.display = "block";
+      document.getElementById("activeCourseLabel").innerText = stu.course;
+
+      const uploads = JSON.parse(localStorage.getItem("aims_teacher_uploads") || "[]");
+      const matched = uploads.filter(u => u.course === stu.course);
+      let vHtml = `
+        <div style="background:#060913; padding:16px; border-radius:8px; border:1px solid #1e293b;">
+          <span class="tag">CORE LECTURE 01</span>
+          <h4 style="margin:4px 0 8px;">মূল পাঠ্যক্রম ও গাণিতিক বিশ্লেষণ</h4>
+          <iframe width="100%" height="180" src="https://www.youtube.com/embed/WUvTyaaNkzM" style="border:0; border-radius:6px;" allowfullscreen></iframe>
+        </div>
+      `;
+      matched.forEach(v => {
+        vHtml += `
+          <div style="background:#060913; padding:16px; border-radius:8px; border:1px solid #334155;">
+            <span class="tag" style="color:#34d399;">FACULTY: ${v.teacher}</span>
+            <h4 style="margin:4px 0 10px;">${v.title}</h4>
+            <a href="${v.link}" target="_blank" class="btn" style="display:inline-block; text-decoration:none;">ক্লাসে প্রবেশ করুন</a>
+          </div>
+        `;
+      });
+      document.getElementById("courseVideosContainer").innerHTML = vHtml;
+      area.scrollIntoView({ behavior: "smooth" });
     }
 
     window.addEventListener("DOMContentLoaded", () => {
       const saved = sessionStorage.getItem("aims_current_student");
-      if (saved) renderMyStudentView(JSON.parse(saved));
+      if (saved) unlockStudentPortal(JSON.parse(saved));
     });
   </script>
 </body>

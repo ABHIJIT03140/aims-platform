@@ -6,7 +6,7 @@
   <title>Assistant Teacher Portal | AIMS</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, sans-serif; background: #030712; color: #fff; padding: 24px; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: #060913; color: #fff; padding: 24px; }
     .container { max-width: 1100px; margin: auto; }
     .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 10px; }
     .back { background: #1e293b; color: #c084fc; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 13px; }
@@ -30,13 +30,13 @@
 <body>
   <div class="container">
     <div class="topbar">
-      <a href="index.html" class="back">← গেটওয়েতে ফিরে যান</a>
+      <a href="index.html" class="back">গেটওয়েতে ফিরে যান</a>
       <div id="teacherStatus" style="color:#c084fc; font-weight:700; font-size:13px;"></div>
     </div>
 
     <!-- Teacher Login -->
     <div id="teacherLoginBox" class="auth-box">
-      <h2 style="color:#c084fc; margin-top:0; text-align:center;">👨‍🏫 অ্যাসিস্ট্যান্ট টিচার লগইন</h2>
+      <h2 style="color:#c084fc; margin-top:0; text-align:center;">অ্যাসিস্ট্যান্ট টিচার লগইন</h2>
       <p style="color:#94a3b8; font-size:13px; text-align:center; margin-bottom:18px;">পড়ানোর বোর্ড, ভিডিও আপলোড ও লাইভ ক্লাস পরিচালনার জন্য লগইন করুন।</p>
       <input type="text" id="tName" placeholder="শিক্ষকের নাম">
       <input type="email" id="tEmail" placeholder="শিক্ষকের Gmail আইডি">
@@ -55,18 +55,18 @@
         <!-- 1. Live Teaching Board -->
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <h3 style="color:#38bdf8; margin:0;">🖊️ লাইভ টিচিং বোর্ড</h3>
+            <h3 style="color:#38bdf8; margin:0;">লাইভ টিচিং বোর্ড</h3>
             <button onclick="clearBoard()" style="background:#ef4444; color:#fff; border:none; padding:5px 10px; border-radius:6px; cursor:pointer; font-size:12px;">বোর্ড মুছুন</button>
           </div>
           <canvas id="teachBoard" width="460" height="250"></canvas>
           <div style="margin-top:12px;">
-            <a href="https://meet.google.com/new" target="_blank" class="btn" style="display:inline-block; text-decoration:none; background:#34d399;">🎥 সরাসরি লাইভ ক্লাস শুরু করুন ➔</a>
+            <a href="https://meet.google.com/new" target="_blank" class="btn" style="display:inline-block; text-decoration:none; background:#34d399;">সরাসরি লাইভ ক্লাস শুরু করুন ➔</a>
           </div>
         </div>
 
         <!-- 2. Upload Video & See Who Watched My Videos -->
         <div class="card">
-          <h3 style="color:#c084fc; margin-top:0;">📤 নতুন ভিডিও ক্লাস আপলোড</h3>
+          <h3 style="color:#c084fc; margin-top:0;">নতুন ভিডিও ক্লাস আপলোড</h3>
           <select id="vidCourse">
             <option value="Class 11-12 & JEE/NEET">Class 11–12 & JEE/NEET</option>
             <option value="B.Sc / M.Sc Higher Maths">B.Sc / M.Sc Higher Maths</option>
@@ -131,7 +131,7 @@
       uploads.unshift({ teacher: t.name, teacherEmail: t.email, course, title, link, time: new Date().toLocaleString("bn-IN") });
       localStorage.setItem("aims_teacher_uploads", JSON.stringify(uploads));
       logActivity("Video Upload", t.name, t.email, "[" + course + "] ভিডিও আপলোড: " + title);
-      document.getElementById("uploadMsg").innerText = "✅ আপলোড সফল! কেবল '" + course + "' কোর্সের স্টুডেন্টরাই এটি দেখতে পাবে।";
+      document.getElementById("uploadMsg").innerText = "আপলোড সফল! কেবল '" + course + "' কোর্সের স্টুডেন্টরাই এটি দেখতে পাবে।";
       document.getElementById("vidTitle").value = "";
       document.getElementById("vidLink").value = "";
     }
@@ -142,7 +142,7 @@
       const box = document.getElementById("myClassViewers");
       box.innerHTML = myViews.length === 0
         ? "<span style='color:#64748b;'>এখনো কোনো শিক্ষার্থী আপনার আপলোড করা ভিডিও দেখেনি।</span>"
-        : myViews.map(v => `<div style="padding:6px 0;border-bottom:1px solid #1e293b;">✅ <b>${v.studentName}</b> দেখেছেন: <i>${v.videoTitle}</i> <span style="color:#64748b;">(${v.time})</span></div>`).join("");
+        : myViews.map(v => `<div style="padding:6px 0;border-bottom:1px solid #1e293b;"><b>${v.studentName}</b> দেখেছেন: <i>${v.videoTitle}</i> <span style="color:#64748b;">(${v.time})</span></div>`).join("");
     }
 
     function initBoard() {

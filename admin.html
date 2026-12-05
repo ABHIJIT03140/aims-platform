@@ -6,7 +6,7 @@
   <title>Owner Master Control | AIMS</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, sans-serif; background: #030712; color: #fff; padding: 24px; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: #060913; color: #fff; padding: 24px; }
     .container { max-width: 1120px; margin: auto; }
     .lock-box { max-width: 380px; margin: 80px auto; background: #0b1120; border: 1px solid #fbbf2455; border-radius: 18px; padding: 28px; text-align: center; }
     input { width: 100%; padding: 12px; margin: 14px 0; border-radius: 10px; background: #050814; border: 1px solid #334155; color: #fff; text-align: center; }
@@ -25,7 +25,7 @@
   <div class="container">
     <!-- Owner Password Gate -->
     <div id="ownerLock" class="lock-box">
-      <h2 style="color:#fbbf24; margin:0;">👑 ওনার মাস্টার লগইন</h2>
+      <h2 style="color:#fbbf24; margin:0;">ওনার মাস্টার লগইন</h2>
       <p style="color:#94a3b8; font-size:13px;">শুধুমাত্র প্রতিষ্ঠানের মালিক (Abhijit) সমস্ত স্টুডেন্ট, টিচার ও ডাটা দেখতে পারবেন।</p>
       <input type="password" id="ownerPass" placeholder="ওনার পাসওয়ার্ড দিন (aims2026)">
       <button class="btn" onclick="unlockOwner()">ড্যাশবোর্ড আনলক করুন ➔</button>
@@ -34,11 +34,11 @@
     <!-- Full Master Dashboard (Only visible to Owner) -->
     <div id="ownerDashboard" style="display:none;">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <a href="index.html" class="back">← মূল গেটওয়েতে ফিরে যান</a>
-        <button onclick="location.reload()" style="background:#38bdf8;color:#030712;border:none;padding:8px 14px;border-radius:8px;font-weight:800;cursor:pointer;font-size:12px;">🔄 রিফ্রেশ সব ডাটা</button>
+        <a href="index.html" class="back">মূল গেটওয়েতে ফিরে যান</a>
+        <button onclick="location.reload()" style="background:#38bdf8;color:#030712;border:none;padding:8px 14px;border-radius:8px;font-weight:800;cursor:pointer;font-size:12px;">রিফ্রেশ সব ডাটা</button>
       </div>
 
-      <h1 style="color:#fbbf24; margin:18px 0 6px;">👑 ওনার কমপ্লিট কন্ট্রোল ও মনিটরিং সেন্টার</h1>
+      <h1 style="color:#fbbf24; margin:18px 0 6px;">ওনার কমপ্লিট কন্ট্রোল ও মনিটরিং সেন্টার</h1>
       <p style="color:#94a3b8; margin:0;">আপনি এখান থেকে সমস্ত স্টুডেন্ট লিস্ট, সমস্ত টিচার লিস্ট, আপলোড করা ভিডিও এবং রিয়েল-টাইম লগইন দেখতে পাচ্ছেন।</p>
 
       <div class="stats">
@@ -48,7 +48,7 @@
       </div>
 
       <div class="panel">
-        <h3 style="color:#38bdf8;margin-top:0;">🎓 সম্পূর্ণ স্টুডেন্ট লিস্ট (All Students)</h3>
+        <h3 style="color:#38bdf8;margin-top:0;">সম্পূর্ণ স্টুডেন্ট লিস্ট (All Students)</h3>
         <table>
           <thead><tr><th>#</th><th>নাম</th><th>Gmail আইডি</th><th>ভর্তিকৃত কোর্স</th><th>সর্বশেষ অনলাইন</th></tr></thead>
           <tbody id="studentTableBody"></tbody>
@@ -56,7 +56,7 @@
       </div>
 
       <div class="panel">
-        <h3 style="color:#c084fc;margin-top:0;">👨‍🏫 সম্পূর্ণ টিচার লিস্ট (All Assistant Teachers)</h3>
+        <h3 style="color:#c084fc;margin-top:0;">সম্পূর্ণ টিচার লিস্ট (All Assistant Teachers)</h3>
         <table>
           <thead><tr><th>#</th><th>শিক্ষকের নাম</th><th>Gmail আইডি</th><th>বিষয়</th><th>সর্বশেষ লগইন</th></tr></thead>
           <tbody id="teacherTableBody"></tbody>
@@ -64,7 +64,7 @@
       </div>
 
       <div class="panel">
-        <h3 style="color:#34d399;margin-top:0;">📡 লাইভ অ্যাক্টিভিটি ও লগইন মনিটর (কে কখন কী করছে)</h3>
+        <h3 style="color:#34d399;margin-top:0;">লাইভ অ্যাক্টিভিটি ও লগইন মনিটর (কে কখন কী করছে)</h3>
         <table>
           <thead><tr><th>ভূমিকা</th><th>নাম</th><th>Gmail আইডি</th><th>কার্যকলাপ</th><th>সময়</th></tr></thead>
           <tbody id="logTableBody"></tbody>
@@ -80,7 +80,7 @@
         sessionStorage.setItem("aims_owner_unlocked", "true");
         showOwnerDashboard();
       } else {
-        alert("❌ ভুল পাসওয়ার্ড!");
+        alert("ভুল পাসওয়ার্ড!");
       }
     }
 
